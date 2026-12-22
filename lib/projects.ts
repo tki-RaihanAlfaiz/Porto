@@ -8,6 +8,7 @@ export type Project = {
   role?: string;
   when?: string;
   summary: string;
+  story?: { problem: string; decisions: { title: string; text: string }[]; result: string };
   built: string[];
   tags: string[];
   shots: Shot[];
@@ -22,6 +23,15 @@ export const projects: Project[] = [
     role: "Fullstack Developer",
     when: "Aug 2025 — Dec 2025",
     summary: "A web and mobile platform for villages: an admin dashboard, a public web profile, and REST APIs for the marketplace and community modules.",
+    story: {
+      problem: "A village platform serves several groups at once: staff who manage data, residents who file complaints, and visitors who look for local products and tourism. They needed one system that works on both web and mobile.",
+      decisions: [
+        { title: "One API for web and mobile", text: "I built the marketplace and community modules as Laravel REST APIs, documented in Swagger, so both clients work from the same data." },
+        { title: "Access by role", text: "Authentication and role-based access control separate what each type of user can see and change." },
+        { title: "Content without code", text: "A CMS lets staff publish news, announcements, and tourism pages themselves." },
+      ],
+      result: "An admin dashboard, a public web profile, and mobile-ready APIs in one ecosystem. The subject also became my thesis: a white-label smart village platform on a microservices architecture.",
+    },
     built: [
       "Responsive admin dashboard and public web profile",
       "RESTful APIs for the marketplace and community modules",
@@ -45,6 +55,15 @@ export const projects: Project[] = [
     role: "Fullstack Developer",
     when: "Sep 2024 — Jan 2025",
     summary: "A lecturer workload (BKD) dashboard for reporting and data analysis, with filters for PTN-BH, PTN-BLU, and PTS LLDIKTI across regions 1–17.",
+    story: {
+      problem: "Lecturer workload reports cover PTN-BH, PTN-BLU, and PTS LLDIKTI institutions across regions 1–17. The dashboard had to make that data quick to report on and analyze, inside an existing and complex project structure.",
+      decisions: [
+        { title: "Filters that match the reports", text: "I structured the data by institution type, region, and lecturer generation, then built the filters on the same structure." },
+        { title: "Data straight from the backend", text: "I designed the database integration so the dashboard shows accurate, real-time data." },
+        { title: "Careful migrations", text: "Migrations lived in both the database and backend directories, so I managed them together with the Laravel data layer." },
+      ],
+      result: "A BKD dashboard with more efficient reporting and analysis, and one set of filters for every institution type and region.",
+    },
     built: [
       "Optimized the BKD dashboard for faster reporting and analysis",
       "Database integration with the backend for accurate, real-time data",
@@ -68,6 +87,15 @@ export const projects: Project[] = [
     role: "Freelance Fullstack Developer",
     when: "Feb 2025 — Jun 2025",
     summary: "General Ledger, Worksheet, Income Statement, and Balance Sheet in one system, with Excel import/export and automated ledger mapping.",
+    story: {
+      problem: "PT Tata Data Global needed an accounting system that follows its own workflow, with financial data moving in and out of Excel.",
+      decisions: [
+        { title: "Modules that stay in sync", text: "General Ledger, Worksheet, Income Statement, and Balance Sheet update together, so an entry does not have to be repeated in each report." },
+        { title: "Excel in, Excel out", text: "I built Excel import with automated ledger mapping, and export that keeps the layout of the financial statements." },
+        { title: "Permissions per user", text: "Role-based access control and user-level permissions protect the data and support audits." },
+      ],
+      result: "One custom system that covers the path from imported data to finished financial statements. I led it from start to finish.",
+    },
     built: [
       "End-to-end development around the company's own workflow",
       "General Ledger, Worksheet, Income Statement, and Balance Sheet, kept in sync across modules",

@@ -52,6 +52,32 @@ export default async function ProjectPage({ params }: Props) {
           </div>
         </div>
 
+        {p.story && (
+          <div className="border-b border-line bg-low">
+            <div className={`${wrap} flex flex-col gap-14 py-16 md:gap-20 md:py-24`}>
+              <section className="grid gap-4 lg:grid-cols-12 lg:gap-12">
+                <h2 className={`${h2small} lg:col-span-4`}>The problem</h2>
+                <p className="max-w-prose text-[19px] leading-8 lg:col-span-8">{p.story.problem}</p>
+              </section>
+              <section>
+                <h2 className={h2small}>Key decisions</h2>
+                <ul className="mt-8 grid gap-8 md:grid-cols-3">
+                  {p.story.decisions.map((d) => (
+                    <li key={d.title} className="border-t border-olive-dot pt-5">
+                      <h3 className="text-xl leading-7 font-semibold tracking-tight">{d.title}</h3>
+                      <p className="mt-2 text-[15px] leading-6 text-muted">{d.text}</p>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+              <section className="grid gap-4 lg:grid-cols-12 lg:gap-12">
+                <h2 className={`${h2small} lg:col-span-4`}>The result</h2>
+                <p className="max-w-prose text-[19px] leading-8 lg:col-span-8">{p.story.result}</p>
+              </section>
+            </div>
+          </div>
+        )}
+
         <section className={`${wrap} grid gap-8 py-16 md:py-24 lg:grid-cols-12 lg:gap-12`}>
           <div className="flex flex-col gap-6 lg:col-span-4">
             <h2 className={h2small}>{p.role ? "What I built" : "What it does"}</h2>

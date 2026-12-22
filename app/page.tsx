@@ -6,9 +6,11 @@ import Header from "../components/Header";
 import Hero from "../components/Hero";
 import Icon from "../components/Icon";
 import Tags from "../components/Tags";
+import Testimonials from "../components/Testimonials";
 import Thumb from "../components/Thumb";
 import { h2, h2small, wrap } from "../components/ui";
 import { projects } from "../lib/projects";
+import { testimonials } from "../lib/testimonials";
 
 const timeline = [
   { when: "2026 — Present", type: "Full-time", role: "Software Engineer", org: "BRT", text: "Developing and maintaining business applications, implementing workflow-based features, and integrating enterprise systems with SAP Business One." },
@@ -246,6 +248,8 @@ export default function Page() {
             </details>
           </div>
         </section>
+
+        <Testimonials items={testimonials} />
 
         <section id="skills" className="border-t border-line">
           <div className={`${wrap} grid gap-8 py-16 md:py-24 lg:grid-cols-12 lg:gap-12`}>

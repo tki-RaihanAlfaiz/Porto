@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useEffect, useRef, type CSSProperties } from "react";
 import { createDepthPortrait, TRAIL } from "./depthPortrait";
 import Icon from "./Icon";
+import { CV } from "./ui";
 import { logos } from "./logos";
 
 const cubes = [
@@ -151,6 +152,10 @@ export default function Hero() {
       <div className="hero-text absolute inset-x-0 top-0 z-10 mx-auto max-w-[1200px] px-5 pt-8 md:px-12 md:pt-14">
         <h1 className="eyebrow"><span className="sr-only">Muhammad Raihan Alfaiz, </span>Full Stack Developer</h1>
         <p className="mt-1 text-[15px] opacity-70">Based in Depok, Indonesia</p>
+        <a href={CV} download className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-full border border-current px-5 text-[13px] font-medium hover:underline">
+          Download CV
+          <Icon name="down" />
+        </a>
       </div>
 
       <div className="stage absolute inset-y-0 left-1/2 w-full max-w-[1440px] -ml-[min(50vw,720px)]">
