@@ -6,6 +6,7 @@ import Header from "../components/Header";
 import Hero from "../components/Hero";
 import Icon from "../components/Icon";
 import Tags from "../components/Tags";
+import Thumb from "../components/Thumb";
 import { h2, h2small, wrap } from "../components/ui";
 import { projects } from "../lib/projects";
 
@@ -42,7 +43,9 @@ const steps = [
   { icon: "sync", name: "SAP B1 Service Layer", text: "The approved order syncs to SAP Business One." },
 ] as const;
 
-const [village, ...others] = projects;
+const village = projects[0];
+const featured = projects.slice(1, 5);
+const more = projects.slice(5);
 
 // Taken from the CV
 const stats = [
@@ -51,11 +54,11 @@ const stats = [
   { value: "3.91", label: "GPA out of 4.00, Informatics Engineering" },
 ];
 
-const card = "rounded-xl border border-line bg-white text-ink p-5 transition-colors hover:border-muted md:p-7";
+const card = "relative rounded-xl border border-line bg-white text-ink p-5 transition-colors hover:border-muted md:p-7";
 
 function ProjectLink({ slug, title }: { slug: string; title: string }) {
   return (
-    <Link href={`/projects/${slug}`} className="group inline-flex min-h-11 items-center gap-2 text-[13px] font-medium hover:text-olive">
+    <Link href={`/projects/${slug}`} className="group inline-flex min-h-11 items-center gap-2 text-[13px] font-medium after:absolute after:inset-0 after:rounded-xl hover:text-olive">
       View Project<span className="sr-only">: {title}</span>
       <Icon name="right" className="transition-transform group-hover:translate-x-1" />
     </Link>
@@ -135,7 +138,7 @@ export default function Page() {
         <div className={`${wrap} py-16 md:py-24`}>
           <div className="mb-10 flex flex-col justify-between gap-4 md:flex-row md:items-end">
             <h2 className={h2}>Selected Work</h2>
-            <p className="max-w-sm text-[15px] leading-6 text-char-muted">Village platforms, order workflows, government reporting, accounting, and e-commerce systems.</p>
+            <p className="max-w-sm text-[15px] leading-6 text-char-muted">Systems for villages, campuses, laboratories, government, and business.</p>
           </div>
 
           <div className="grid gap-6 lg:grid-cols-12 lg:gap-8">
@@ -164,11 +167,9 @@ export default function Page() {
               <OrderFlow />
             </article>
 
-            {others.map((p, i) => (
+            {featured.map((p, i) => (
               <article key={p.slug} className={`${card} flex flex-col gap-4 ${i % 4 === 0 || i % 4 === 3 ? "lg:col-span-7" : "lg:col-span-5"}`}>
-                <div className="relative h-[190px] overflow-hidden rounded-lg border border-line md:h-[260px]">
-                  <Image src={p.shots[0].src} alt={p.shots[0].caption} fill sizes="(min-width: 1024px) 640px, 100vw" className={`object-cover ${p.slug === "albiker" ? "object-top" : "object-left-top"}`} />
-                </div>
+                <Thumb project={p} />
                 <div>
                   <p className="eyebrow text-olive">{p.client}</p>
                   <h3 className="mt-1 font-serif text-[26px] leading-8 md:text-[30px] md:leading-9">{p.title}</h3>
@@ -178,6 +179,21 @@ export default function Page() {
                   <Tags items={p.tags} />
                   <ProjectLink slug={p.slug} title={p.title} />
                 </div>
+              </article>
+            ))}
+          </div>
+
+          <h3 className={`${h2small} mt-16 mb-8 md:mt-24`}>More projects</h3>
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-8">
+            {more.map((p) => (
+              <article key={p.slug} className={`${card} flex flex-col gap-4`}>
+                <Thumb project={p} />
+                <div>
+                  <p className="eyebrow text-olive">{p.client}</p>
+                  <h4 className="mt-1 font-serif text-[26px] leading-8">{p.title}</h4>
+                </div>
+                <p className="text-[15px] leading-6 text-muted">{p.summary}</p>
+                <div className="mt-auto"><ProjectLink slug={p.slug} title={p.title} /></div>
               </article>
             ))}
           </div>

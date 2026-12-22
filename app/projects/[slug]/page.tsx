@@ -54,7 +54,7 @@ export default async function ProjectPage({ params }: Props) {
 
         <section className={`${wrap} grid gap-8 py-16 md:py-24 lg:grid-cols-12 lg:gap-12`}>
           <div className="flex flex-col gap-6 lg:col-span-4">
-            <h2 className={h2small}>What I built</h2>
+            <h2 className={h2small}>{p.role ? "What I built" : "What it does"}</h2>
             <Tags items={p.tags} />
           </div>
           <ul className="divide-y divide-line border-y border-line lg:col-span-8">
@@ -67,7 +67,7 @@ export default async function ProjectPage({ params }: Props) {
             {p.slug === "smart-village" && <div className="md:col-span-2 md:mx-auto md:w-full md:max-w-3xl"><Device /></div>}
             {p.shots.map((s) => (
               <figure key={s.src}>
-                <Image src={s.src} alt={s.caption} width={s.w} height={s.h} className="h-auto w-full rounded-lg border border-line bg-white" />
+                <Image src={s.src} alt={s.caption} width={s.w} height={s.h} className={`h-auto w-full rounded-lg border border-line bg-white ${s.h > s.w ? "max-w-[320px]" : ""}`} />
                 <figcaption className="mt-3 text-sm text-muted">{s.caption}</figcaption>
               </figure>
             ))}

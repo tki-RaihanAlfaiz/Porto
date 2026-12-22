@@ -143,6 +143,39 @@ section[id], footer[id] { scroll-margin-top: 72px; }
 @keyframes turn-phone { from { transform: translateY(45%) translateZ(19cqw) rotateY(-160deg); } }
 @keyframes turn-rig { from { transform: perspective(210cqw) rotateX(-34deg) rotateY(-14deg); } }
 
+/* Project thumbnails */
+.thumb {
+  container-type: inline-size;
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: clip;
+  border-radius: 8px;
+  background: radial-gradient(120% 120% at 20% 0%, color-mix(in oklab, var(--tint), white 45%), var(--tint) 65%, color-mix(in oklab, var(--tint), black 30%));
+  view-timeline: --thumb block;
+}
+.thumb-rig { position: absolute; inset: 0; transform-style: preserve-3d; transform: perspective(150cqw); }
+.win {
+  position: absolute;
+  width: 70%;
+  overflow: hidden;
+  border-radius: 1.6cqw;
+  background: #fff;
+  box-shadow: 0 5cqw 8cqw -2cqw rgb(0 0 0 / 0.5), 0 0 0 1px rgb(0 0 0 / 0.08);
+  transition: transform 600ms cubic-bezier(0.2, 0, 0, 1);
+}
+.win-front { left: 7%; top: 24%; transform: rotateX(10deg) rotateY(18deg) rotateZ(-3deg); }
+.win-back { right: 1%; top: 7%; transform: translateZ(-22cqw) rotateX(10deg) rotateY(18deg) rotateZ(-3deg); }
+.win-bar { display: flex; gap: 0.9cqw; padding: 1.2cqw 1.6cqw; background: #ecebe5; }
+.win-bar i { width: 1.4cqw; height: 1.4cqw; border-radius: 50%; background: #b9b8b0; }
+@media (prefers-reduced-motion: no-preference) {
+  article:is(:hover, :focus-within) .win-front { transform: translate(3%, -5%) translateZ(5cqw); }
+  article:is(:hover, :focus-within) .win-back { transform: translate(5%, -4%) translateZ(-22cqw); }
+  @supports (animation-timeline: view()) {
+    .thumb-rig { animation: thumb-in linear both; animation-timeline: --thumb; animation-range: entry 10% cover 45%; }
+  }
+}
+@keyframes thumb-in { from { transform: perspective(150cqw) translateY(22%) rotateX(-32deg); } }
+
 /* The approval path fills as the card scrolls into view; full where unsupported */
 .flow-line { transform-origin: top; }
 @supports (animation-timeline: view()) {
