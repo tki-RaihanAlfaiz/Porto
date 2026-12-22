@@ -25,6 +25,12 @@ const timeline = [
   { when: "Jul 2019 — Jun 2022", type: "Education", role: "Software Engineering", org: "SMK Plus Pelita Nusantara", text: "2nd best student in the Software Engineering program.", edu: true },
 ];
 
+const leadership = [
+  { role: "Vice Chairman", org: "HIMATIF, 2024 — 2025", text: "Helped oversee daily operations and annual programs across 6 departments, and served as a liaison between students, faculty, and external stakeholders." },
+  { role: "Head of Leadership Training Program", org: "HIMATIF", text: "Led a 36-member committee and delivered the training for 40+ participants, from planning and budgeting to evaluation." },
+  { role: "Event Coordinator, IT's Day", org: "HIMATIF", text: "Coordinated scheduling, logistics, and committee assignments for 100+ participants, together with sponsors and guest speakers." },
+];
+
 const skills = {
   Frontend: ["HTML", "CSS", "JavaScript", "TypeScript", "React.js", "Next.js", "Vue.js", "Nuxt", "Tailwind CSS"],
   Backend: ["PHP", "Laravel", "CodeIgniter", "Node.js", "NestJS", "REST API"],
@@ -246,6 +252,22 @@ export default function Page() {
               </summary>
               <div className="mt-9"><Timeline items={earlier} /></div>
             </details>
+          </div>
+        </section>
+
+        <section id="leadership" className="border-t border-line">
+          <div className={`${wrap} py-16 md:py-24`}>
+            <h2 className={h2small}>Leadership</h2>
+            <p className="mt-3 max-w-prose text-[15px] leading-6 text-muted">Himpunan Mahasiswa Teknik Informatika (HIMATIF), the Informatics Engineering student association at Jakarta Global University.</p>
+            <ul className="mt-10 grid gap-8 md:grid-cols-3">
+              {leadership.map((l) => (
+                <li key={l.role} className="border-t border-olive-dot pt-5">
+                  <h3 className="text-xl leading-7 font-semibold tracking-tight">{l.role}</h3>
+                  <p className="mt-1 text-[13px] font-medium text-olive">{l.org}</p>
+                  <p className="mt-3 text-[15px] leading-6 text-muted">{l.text}</p>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
 
