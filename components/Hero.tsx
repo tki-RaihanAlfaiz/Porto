@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef, type CSSProperties } from "react";
-import { createDepthPortrait } from "./depthPortrait";
+import { createDepthPortrait, TRAIL } from "./depthPortrait";
 import Icon from "./Icon";
 import { logos } from "./logos";
 
@@ -28,14 +28,39 @@ export default function Hero() {
     const el = stage.current!;
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    let draw: ((x: number, y: number) => void) | null = null;
+    let draw: Awaited<ReturnType<typeof createDepthPortrait>> = null;
     let frame = 0;
     let disposed = false;
     // Starts turned, then settles: shows the depth without needing a pointer.
     let x = -1, y = 0.3, s = 0;
     let tx = 0, ty = 0;
+    // Reveal: a chain of circles where each one follows the one before it
+    const trail = new Float32Array(TRAIL * 3);
+    const target = { x: 0.2, y: 0.2, on: false };
+    let size = 0;
+    let demoStart = 0; // the one-time sweep that shows visitors the effect
+    let demoDone = false;
 
-    const tick = () => {
+    const moveTrail = (now: number) => {
+      if (demoStart && !demoDone && now > demoStart) {
+        const t = (now - demoStart) / 2400;
+        target.on = t < 0.85;
+        target.x = 0.2 + 0.34 * Math.min(t, 1);
+        target.y = 0.2 + 0.16 * Math.sin(t * Math.PI * 1.5);
+        if (t >= 1) demoDone = true;
+      }
+      if (target.on && size < 0.02) for (let i = 0; i < TRAIL; i++) trail.set([target.x, target.y], i * 3);
+      size += ((target.on ? 1 : 0) - size) * 0.09;
+      if (!target.on && size < 0.01) size = 0;
+      for (let i = 0; i < TRAIL; i++) {
+        const lead = i ? [trail[i * 3 - 3], trail[i * 3 - 2]] : [target.x, target.y];
+        trail[i * 3] += (lead[0] - trail[i * 3]) * 0.38;
+        trail[i * 3 + 1] += (lead[1] - trail[i * 3 + 1]) * 0.38;
+        trail[i * 3 + 2] = size * 0.135 * (1 - (i / TRAIL) * 0.75);
+      }
+    };
+
+    const tick = (now: number) => {
       const ts = Math.min(Math.max(scrollY / root.offsetHeight, 0), 1);
       x += (tx - x) * 0.06;
       y += (ty - y) * 0.06;
@@ -43,23 +68,32 @@ export default function Hero() {
       el.style.setProperty("--x", x.toFixed(4));
       el.style.setProperty("--y", y.toFixed(4));
       el.style.setProperty("--s", s.toFixed(4));
-      draw?.(x, y);
+      moveTrail(now);
+      draw?.(x, y, trail, now / 1000);
       const settled = Math.abs(tx - x) + Math.abs(ty - y) + Math.abs(ts - s) < 0.002;
-      frame = settled ? 0 : requestAnimationFrame(tick);
+      const revealing = draw && (target.on || size > 0 || (demoStart && !demoDone));
+      frame = settled && !revealing ? 0 : requestAnimationFrame(tick);
     };
     const wake = () => { if (!frame) frame = requestAnimationFrame(tick); };
     const onMove = (e: PointerEvent) => {
       const r = root.getBoundingClientRect();
       tx = ((e.clientX - r.left) / r.width) * 2 - 1;
       ty = ((e.clientY - r.top) / r.height) * 2 - 1;
+      const c = canvas.current!.getBoundingClientRect();
+      target.x = (e.clientX - c.left) / c.height;
+      target.y = (e.clientY - c.top) / c.height;
+      target.on = target.x > -0.1 && target.x < c.width / c.height + 0.1 && target.y > -0.1;
+      demoDone = true;
       wake();
     };
-    const onLeave = () => { tx = 0; ty = 0; wake(); };
+    const onLeave = () => { tx = 0; ty = 0; target.on = false; wake(); };
     const onScroll = () => { if (scrollY < root.offsetHeight * 1.2) wake(); };
     // Without WebGL, or after the GPU drops the context, the plain photo stays.
     const showPhoto = () => { draw = null; canvas.current!.style.opacity = "0"; photo.current!.style.opacity = "1"; };
 
     root.addEventListener("pointermove", onMove);
+    root.addEventListener("pointerdown", onMove);
+    root.addEventListener("pointercancel", onLeave);
     root.addEventListener("pointerleave", onLeave);
     addEventListener("scroll", onScroll, { passive: true });
     addEventListener("resize", wake);
@@ -69,7 +103,8 @@ export default function Hero() {
       .then((d) => {
         if (disposed || !d) return;
         draw = d;
-        d(x, y);
+        d(x, y, trail, 0);
+        demoStart = performance.now() + 900;
         canvas.current!.style.opacity = "1";
         photo.current!.style.opacity = "0";
         wake();
@@ -81,6 +116,8 @@ export default function Hero() {
       disposed = true;
       cancelAnimationFrame(frame);
       root.removeEventListener("pointermove", onMove);
+      root.removeEventListener("pointerdown", onMove);
+      root.removeEventListener("pointercancel", onLeave);
       root.removeEventListener("pointerleave", onLeave);
       removeEventListener("scroll", onScroll);
       removeEventListener("resize", wake);
