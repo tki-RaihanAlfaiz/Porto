@@ -26,7 +26,7 @@ export default function Footer() {
             </a>
             </div>
             <div className="flex gap-6 text-[13px] font-medium text-char-muted">
-              {[["Email", EMAIL], ["GitHub", "https://github.com/RaihanAlfaiz"], ["LinkedIn", "https://www.linkedin.com/in/raihanalfaiz"]].map(([label, href]) => (
+              {[["Email", EMAIL], ["GitHub", "https://github.com/tki-RaihanAlfaiz"], ["LinkedIn", "https://www.linkedin.com/in/raihanalfaiz"]].map(([label, href]) => (
                 <a key={label} href={href} className="py-3 underline decoration-char-line underline-offset-4 hover:text-canvas">{label}</a>
               ))}
             </div>
