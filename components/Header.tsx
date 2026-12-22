@@ -19,7 +19,7 @@ export default function Header() {
   return (
     <header className={`sticky top-0 z-40 border-b transition-colors ${scrolled || open ? "border-line bg-white" : "border-transparent bg-canvas"}`}>
       <div className="mx-auto flex h-16 max-w-[1200px] items-center justify-between px-5 md:h-20 md:px-12">
-        <a href="/#top" className="font-serif text-[30px] leading-9 tracking-tight">
+        <a href="/#top" className="font-display font-bold text-[24px] leading-9 tracking-tight">
           Raihan<span className="text-olive">.</span>
         </a>
         <div className="flex items-center gap-2 md:gap-8">

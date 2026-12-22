@@ -39,7 +39,7 @@ export default async function ProjectPage({ params }: Props) {
               <Icon name="right" className="rotate-180" />
               All projects
             </Link>
-            <h1 className="mt-6 max-w-4xl font-serif text-[44px] leading-[48px] tracking-[-1px] text-balance md:text-[84px] md:leading-[86px] md:tracking-[-2px]">{p.title}</h1>
+            <h1 className="mt-6 max-w-4xl font-display font-bold text-[38px] leading-[42px] tracking-[-0.03em] text-balance md:text-[72px] md:leading-[76px]">{p.title}</h1>
             <p className="mt-6 max-w-2xl text-[17px] leading-7 text-char-muted">{p.summary}</p>
             <dl className="mt-10 flex flex-wrap gap-x-14 gap-y-6 border-t border-char-line pt-6">
               {facts.map(([k, v]) => (

@@ -9,8 +9,8 @@ export default function Footer() {
       <div className={`${wrap} pt-16 pb-12 md:pt-24`}>
         <div className="grid items-end gap-8 border-b border-char-line pb-14 lg:grid-cols-12">
           <div className="flex flex-col gap-4 lg:col-span-7">
-            <h2 className="font-serif text-[36px] leading-[42px] text-balance md:text-[68px] md:leading-[72px] md:tracking-[-1.5px]">
-              Have something meaningful to <span className="text-char-accent italic">build?</span>
+            <h2 className="font-display font-bold text-[33px] leading-[38px] tracking-[-0.03em] text-balance md:text-[56px] md:leading-[60px]">
+              Have something meaningful to <span className="text-char-accent">build?</span>
             </h2>
             <p className="max-w-prose text-[17px] leading-7 text-char-muted">I&apos;m always open to thoughtful projects, technical challenges, and opportunities to build useful software.</p>
           </div>

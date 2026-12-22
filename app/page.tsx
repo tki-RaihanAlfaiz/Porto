@@ -174,7 +174,7 @@ export default function Page() {
                 <Thumb project={p} />
                 <div>
                   <p className="eyebrow text-olive">{p.client}</p>
-                  <h3 className="mt-1 font-serif text-[26px] leading-8 md:text-[30px] md:leading-9">{p.title}</h3>
+                  <h3 className="mt-1 font-display font-bold text-[22px] leading-7 tracking-[-0.02em] md:text-[26px] md:leading-8">{p.title}</h3>
                 </div>
                 <p className="max-w-prose text-[15px] leading-6 text-muted">{p.summary}</p>
                 <div className="mt-auto flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-line pt-4">
@@ -192,7 +192,7 @@ export default function Page() {
                 <Thumb project={p} />
                 <div>
                   <p className="eyebrow text-olive">{p.client}</p>
-                  <h4 className="mt-1 font-serif text-[26px] leading-8">{p.title}</h4>
+                  <h4 className="mt-1 font-display font-bold text-[22px] leading-7 tracking-[-0.02em]">{p.title}</h4>
                 </div>
                 <p className="text-[15px] leading-6 text-muted">{p.summary}</p>
                 <div className="mt-auto"><ProjectLink slug={p.slug} title={p.title} /></div>
@@ -217,14 +217,14 @@ export default function Page() {
               <p className="max-w-prose text-muted">I have hands-on experience designing scalable RESTful APIs, integrating complex frontend-backend systems, and developing enterprise-level projects. I currently work as a Software Engineer at BRT.</p>
               <div className="mt-2 flex flex-col justify-between gap-4 rounded-xl border border-line bg-white px-6 py-5 sm:flex-row sm:items-center">
                 <p className="text-[15px]">My coding style reflects my personality.</p>
-                <p className="shrink-0 font-serif text-[30px] leading-9 italic">M. Raihan A.</p>
+                <p className="shrink-0 font-display font-bold text-[24px] leading-8 tracking-[-0.02em]">M. Raihan A.</p>
               </div>
             </div>
             <dl className="mt-4 grid gap-8 border-t border-line pt-10 sm:grid-cols-3 lg:col-span-12">
               {stats.map((s) => (
                 <div key={s.value} className="flex flex-col-reverse justify-end gap-2">
                   <dt className="max-w-[26ch] text-[15px] leading-6 text-muted">{s.label}</dt>
-                  <dd className="font-serif text-[72px] leading-none tracking-[-2px] tabular-nums md:text-[104px]">{s.value}</dd>
+                  <dd className="font-display font-bold text-[64px] leading-none tracking-[-0.04em] tabular-nums md:text-[88px]">{s.value}</dd>
                 </div>
               ))}
             </dl>

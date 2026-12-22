@@ -10,7 +10,7 @@ export default function Testimonials({ items }: { items: Testimonial[] }) {
         <div className={`mt-10 grid gap-10 md:gap-14 ${items.length > 1 ? "md:grid-cols-2" : ""}`}>
           {items.map((t) => (
             <figure key={t.name} className="flex flex-col justify-between gap-6 border-t border-olive-dot pt-6">
-              <blockquote className="max-w-3xl font-serif text-[26px] leading-8 text-pretty md:text-[34px] md:leading-[42px]">&ldquo;{t.quote}&rdquo;</blockquote>
+              <blockquote className="max-w-3xl font-display font-bold text-[21px] leading-[30px] tracking-[-0.01em] text-pretty md:text-[26px] md:leading-9">&ldquo;{t.quote}&rdquo;</blockquote>
               <figcaption className="text-[15px]"><span className="font-semibold">{t.name}</span><span className="mt-1 block text-muted">{t.role}</span></figcaption>
             </figure>
           ))}

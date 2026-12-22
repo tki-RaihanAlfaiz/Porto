@@ -15,7 +15,7 @@
   --color-char-muted: #c8c7c1;
   --color-char-accent: #a6af8c;
 
-  --font-serif: var(--font-instrument-serif), serif;
+  --font-display: var(--font-bricolage), sans-serif;
   --font-sans: var(--font-instrument-sans), sans-serif;
   --font-mono: var(--font-spline-mono), monospace;
   --font-wordmark: var(--font-barlow), sans-serif;
@@ -30,7 +30,7 @@ section[id], footer[id] { scroll-margin-top: 72px; }
   font-size: 12px;
   line-height: 16px;
   letter-spacing: 0.8px;
-  font-weight: 500;
+  font-weight: 600;
   text-transform: uppercase;
 }
 
