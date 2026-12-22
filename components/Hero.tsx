@@ -8,11 +8,13 @@ import { CV } from "./ui";
 import { logos } from "./logos";
 
 const cubes = [
-  { logo: "laravel", face: "#ff2d20", ink: "#fff", cls: "[--c:50px] left-[11%] top-[27%] md:[--c:clamp(76px,8.5vw,128px)] md:left-[9%] md:top-auto md:bottom-[13%]", z: "110px", rx: -20, ry: 32, lift: "-140px" },
+  { logo: "laravel", face: "#ff2d20", ink: "#fff", cls: "[--c:50px] left-[11%] top-[31%] md:[--c:clamp(76px,8.5vw,128px)] md:left-[9%] md:top-auto md:bottom-[13%]", z: "110px", rx: -20, ry: 32, lift: "-140px" },
   { logo: "react", face: "#2e2e2a", ink: "#61dafb", cls: "[--c:58px] right-[9%] top-[9%] md:[--c:clamp(64px,6.6vw,98px)] md:right-[14%] md:top-[13%]", z: "80px", rx: -24, ry: -34, lift: "-70px" },
   { logo: "vue", face: "#35495e", ink: "#42b883", cls: "hidden md:block md:[--c:clamp(68px,7.4vw,112px)] right-[11%] bottom-[24%]", z: "130px", rx: -18, ry: -28, lift: "-200px" },
   { logo: "flutter", face: "#02569b", ink: "#fff", cls: "[--c:36px] right-[17%] top-[31%] md:[--c:clamp(42px,4.2vw,62px)] md:right-auto md:left-[29%] md:top-[20%] lg:top-[15%]", z: "40px", rx: -28, ry: 40, lift: "-50px" },
   { logo: "next", face: "#a6af8c", ink: "#1c1c1a", cls: "hidden lg:block lg:[--c:clamp(42px,4vw,58px)] right-[26%] bottom-[12%]", z: "150px", rx: -22, ry: -42, lift: "-260px" },
+  { logo: "typescript", face: "#3178c6", ink: "#fff", cls: "max-md:[@media(max-height:760px)]:hidden [--c:42px] left-[48%] top-[24%] md:[--c:clamp(50px,5vw,74px)] md:left-auto md:right-[5.5%] md:top-[37%]", z: "60px", rx: -22, ry: -30, lift: "-110px" },
+  { logo: "javascript", face: "#f7df1e", ink: "#1c1c1a", cls: "max-md:[@media(max-height:760px)]:hidden [--c:38px] left-[37%] top-[38%] md:[--c:clamp(48px,4.8vw,70px)] md:left-[5.5%] md:top-[35%]", z: "60px", rx: -24, ry: 30, lift: "-90px" },
 ] as const;
 
 // Face rotation and how much light it catches
