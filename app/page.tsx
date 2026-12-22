@@ -193,7 +193,7 @@ export default function Page() {
         <section id="experience" className={`${wrap} grid gap-8 py-16 md:py-24 lg:grid-cols-12 lg:gap-12`}>
           <div className="flex flex-col gap-6 self-start lg:sticky lg:top-28 lg:col-span-4">
             <h2 className={h2small}>Experience &amp; Education</h2>
-            <Image src="/team-citiasia.webp" alt="Developers working together at PT Citiasia International" width={501} height={667} className="h-[260px] w-full rounded-xl object-cover lg:h-auto lg:max-w-[320px]" />
+            <Image src="/magang-merdeka.webp" alt="Raihan at the closing event of Magang Merdeka Batch 7, Ditjen Diktisaintek" width={650} height={864} className="h-auto w-full max-w-[320px] rounded-xl" />
           </div>
           <ol className="flex flex-col gap-9 border-l border-line pl-7 lg:col-span-8">
             {timeline.map((t) => (

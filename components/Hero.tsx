@@ -9,8 +9,8 @@ import { logos } from "./logos";
 const cubes = [
   { logo: "laravel", face: "#ff2d20", ink: "#fff", cls: "[--c:50px] left-[11%] top-[27%] md:[--c:clamp(76px,8.5vw,128px)] md:left-[9%] md:top-auto md:bottom-[13%]", z: "110px", rx: -20, ry: 32, lift: "-140px" },
   { logo: "react", face: "#2e2e2a", ink: "#61dafb", cls: "[--c:58px] right-[9%] top-[9%] md:[--c:clamp(64px,6.6vw,98px)] md:right-[14%] md:top-[13%]", z: "80px", rx: -24, ry: -34, lift: "-70px" },
-  { logo: "vue", face: "#35495e", ink: "#42b883", cls: "hidden md:block md:[--c:clamp(68px,7.4vw,112px)] right-[11%] bottom-[18%]", z: "130px", rx: -18, ry: -28, lift: "-200px" },
-  { logo: "flutter", face: "#02569b", ink: "#fff", cls: "[--c:36px] right-[17%] top-[31%] md:[--c:clamp(42px,4.2vw,62px)] md:right-auto md:left-[29%] md:top-[15%]", z: "40px", rx: -28, ry: 40, lift: "-50px" },
+  { logo: "vue", face: "#35495e", ink: "#42b883", cls: "hidden md:block md:[--c:clamp(68px,7.4vw,112px)] right-[11%] bottom-[24%]", z: "130px", rx: -18, ry: -28, lift: "-200px" },
+  { logo: "flutter", face: "#02569b", ink: "#fff", cls: "[--c:36px] right-[17%] top-[31%] md:[--c:clamp(42px,4.2vw,62px)] md:right-auto md:left-[29%] md:top-[20%] lg:top-[15%]", z: "40px", rx: -28, ry: 40, lift: "-50px" },
   { logo: "next", face: "#a6af8c", ink: "#1c1c1a", cls: "hidden lg:block lg:[--c:clamp(42px,4vw,58px)] right-[26%] bottom-[12%]", z: "150px", rx: -22, ry: -42, lift: "-260px" },
 ] as const;
 
@@ -36,8 +36,9 @@ export default function Hero() {
     let tx = 0, ty = 0;
     // Reveal: a chain of circles where each one follows the one before it
     const trail = new Float32Array(TRAIL * 3);
-    const target = { x: 0.2, y: 0.2, on: false };
+    const target = { x: 0.4, y: 0.2, on: false };
     let size = 0;
+    let still = 0; // grows while the pointer rests, so the whole laptop comes into view
     let demoStart = 0; // the one-time sweep that shows visitors the effect
     let demoDone = false;
 
@@ -45,18 +46,21 @@ export default function Hero() {
       if (demoStart && !demoDone && now > demoStart) {
         const t = (now - demoStart) / 2400;
         target.on = t < 0.85;
-        target.x = 0.2 + 0.34 * Math.min(t, 1);
-        target.y = 0.2 + 0.16 * Math.sin(t * Math.PI * 1.5);
+        // From the face down to the laptop
+        target.x = 0.53 - 0.3 * Math.min(t, 1) ** 2;
+        target.y = 0.2 + 0.42 * Math.min(t, 1);
         if (t >= 1) demoDone = true;
       }
       if (target.on && size < 0.02) for (let i = 0; i < TRAIL; i++) trail.set([target.x, target.y], i * 3);
       size += ((target.on ? 1 : 0) - size) * 0.09;
       if (!target.on && size < 0.01) size = 0;
+      const speed = Math.hypot(target.x - trail[0], target.y - trail[1]);
+      still += ((target.on && speed < 0.02 ? 1 : 0) - still) * 0.035;
       for (let i = 0; i < TRAIL; i++) {
         const lead = i ? [trail[i * 3 - 3], trail[i * 3 - 2]] : [target.x, target.y];
         trail[i * 3] += (lead[0] - trail[i * 3]) * 0.38;
         trail[i * 3 + 1] += (lead[1] - trail[i * 3 + 1]) * 0.38;
-        trail[i * 3 + 2] = size * 0.135 * (1 - (i / TRAIL) * 0.75);
+        trail[i * 3 + 2] = size * (0.2 + 0.2 * still) * (1 - (i / TRAIL) * 0.75);
       }
     };
 
@@ -138,7 +142,7 @@ export default function Hero() {
         </div>
 
         {/* Runs past the bottom edge so tilting never shows where the photo ends. */}
-        <div className="layer portrait -bottom-10 left-1/2 aspect-[369/492] h-[72%] md:h-[90%]">
+        <div className="layer portrait -bottom-10 left-1/2 aspect-[1493/1400] h-[72%] md:h-[90%]">
           <Image ref={photo} src="/portrait.webp" alt="Portrait of Muhammad Raihan Alfaiz" fill preload unoptimized className="object-contain" />
           <canvas ref={canvas} aria-hidden="true" className="absolute inset-0 size-full opacity-0" />
         </div>

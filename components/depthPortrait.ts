@@ -6,7 +6,7 @@ void main() { uv = vec2(p.x, 1.0 - p.y); gl_Position = vec4(p * 2.0 - 1.0, 0.0, 
 
 const FRAG = `precision highp float;
 varying vec2 uv;
-uniform sampler2D photo, depth, glyphs;
+uniform sampler2D photo, laptop, depth, glyphs; // depth: red for photo, green for laptop
 uniform vec2 tilt, cells;
 uniform vec3 trail[${TRAIL}]; // x, y, radius in units of the portrait height
 uniform float time, aspect;
@@ -31,24 +31,27 @@ void main() {
   vec2 q = uv;
   for (int i = 0; i < 4; i++) q = uv - tilt * (texture2D(depth, q).r - 0.5);
   vec4 color = texture2D(photo, q);
+  vec2 l = uv;
+  for (int i = 0; i < 4; i++) l = uv - tilt * (texture2D(depth, l).g - 0.5);
 
   float d = blob(vec2(uv.x * aspect, uv.y));
   float inside = smoothstep(0.003, -0.003, d);
   if (inside > 0.0) {
-    // Developer version: the same photo typed out in code characters
-    vec2 cell = floor(q * cells);
-    vec4 s = texture2D(photo, (cell + 0.5) / cells);
+    // Developer version: the laptop photo typed out in code characters
+    vec4 dev = texture2D(laptop, l);
+    vec2 cell = floor(l * cells);
+    vec4 s = texture2D(laptop, (cell + 0.5) / cells);
     float light = pow(dot(s.rgb, vec3(0.3, 0.59, 0.11)), 0.7);
     light = clamp(light * 1.9 - 0.38, 0.06, 1.0);
     float flicker = hash(cell + floor(time * 5.0 + hash(cell) * 7.0)) - 0.5;
     float index = clamp(floor(light * 14.0 + 1.0 + flicker * 2.5), 1.0, 15.0);
-    float ink = texture2D(glyphs, vec2((index + fract(q.x * cells.x)) / 16.0, fract(q.y * cells.y))).r;
+    float ink = texture2D(glyphs, vec2((index + fract(l.x * cells.x)) / 16.0, fract(l.y * cells.y))).r;
     vec3 tone = mix(vec3(0.36, 0.42, 0.25), vec3(0.93, 0.97, 0.80), light);
     // A dim duotone of the photo under the characters keeps the face readable
-    float under = clamp(pow(dot(color.rgb, vec3(0.3, 0.59, 0.11)), 0.7) * 1.9 - 0.38, 0.0, 1.0);
+    float under = clamp(pow(dot(dev.rgb, vec3(0.3, 0.59, 0.11)), 0.7) * 1.9 - 0.38, 0.0, 1.0);
     vec3 code = mix(mix(vec3(0.07, 0.075, 0.06), vec3(0.40, 0.47, 0.28), under), tone, ink);
     code = mix(code, vec3(0.80, 0.90, 0.55), smoothstep(-0.007, -0.002, d));
-    color = mix(color, vec4(code * color.a, color.a), inside);
+    color = mix(color, vec4(code * dev.a, dev.a), inside);
   }
   gl_FragColor = color;
 }`;
@@ -75,7 +78,7 @@ function drawGlyphs(w: number, h: number) {
 
 /** Returns a draw function, or null when WebGL is unavailable. */
 export async function createDepthPortrait(canvas: HTMLCanvasElement) {
-  const [photo, depth] = await Promise.all([load("/portrait.webp"), load("/portrait-depth.webp")]);
+  const images = await Promise.all(["/portrait.webp", "/portrait-laptop.webp", "/portrait-depth.webp"].map(load));
   const gl = canvas.getContext("webgl", { premultipliedAlpha: true });
   if (!gl) return null;
 
@@ -103,13 +106,13 @@ export async function createDepthPortrait(canvas: HTMLCanvasElement) {
   const at = (name: string) => gl.getUniformLocation(program, name);
   const upload = (img: TexImageSource) => gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
   gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
-  ["photo", "depth", "glyphs"].forEach((name, unit) => {
+  ["photo", "laptop", "depth", "glyphs"].forEach((name, unit) => {
     gl.activeTexture(gl.TEXTURE0 + unit);
     gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
     for (const wrap of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, wrap, gl.CLAMP_TO_EDGE);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
     gl.uniform1i(at(name), unit);
-    if (unit < 2) upload([photo, depth][unit]);
+    if (images[unit]) upload(images[unit]);
   });
   const u = { tilt: at("tilt"), cells: at("cells"), trail: at("trail"), time: at("time"), aspect: at("aspect") };
 
@@ -122,12 +125,12 @@ export async function createDepthPortrait(canvas: HTMLCanvasElement) {
       canvas.height = h;
       gl.viewport(0, 0, w, h);
       // The glyph texture stays on the active unit and matches the cell size, so characters are crisp.
-      const cols = Math.min(Math.max(Math.round(canvas.clientWidth / 6), 56), 100);
+      const cols = Math.min(Math.max(Math.round(canvas.clientWidth / 6.5), 80), 170);
       upload(drawGlyphs(Math.ceil(w / cols), Math.ceil((w / cols) * 1.35)));
       gl.uniform2f(u.cells, cols, Math.round(h / ((w / cols) * 1.35)));
       gl.uniform1f(u.aspect, w / h);
     }
-    gl.uniform2f(u.tilt, x * 0.07, y * 0.035);
+    gl.uniform2f(u.tilt, x * 0.03, y * 0.02);
     gl.uniform3fv(u.trail, trail);
     gl.uniform1f(u.time, time);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
