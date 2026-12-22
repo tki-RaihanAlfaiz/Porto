@@ -1,17 +1,13 @@
 import Image from "next/image";
+import Link from "next/link";
+import Device from "../components/Device";
+import Footer from "../components/Footer";
 import Header from "../components/Header";
 import Hero from "../components/Hero";
 import Icon from "../components/Icon";
-
-const PORTFOLIO = "https://bit.ly/Portfolio_RaihanAlfaiz";
-const EMAIL = "mailto:raihanalfaiz80@gmail.com";
-
-const projects = [
-  { img: "/sister-bkd.webp", alt: "SISTER dashboard with a map of lecturer workload data across Indonesia", client: "Kemendikti Saintek", title: "SISTER-BKD", text: "A lecturer workload (BKD) dashboard for reporting and data analysis, with filters for PTN-BH, PTN-BLU, and PTS LLDIKTI across regions 1–17.", tags: ["Laravel", "Dashboard", "Data Reporting"], wide: true },
-  { img: "/accounting.webp", alt: "Worksheet page of the accounting system for PT Tata Data Global", client: "PT Tata Data Global", title: "Accounting Information System", text: "General Ledger, Worksheet, Income Statement, and Balance Sheet in one system, with Excel import/export and automated ledger mapping.", tags: ["Excel Import/Export", "RBAC", "Reporting"] },
-  { img: "/sales-management.webp", alt: "Public home page of PT WIF Solusi Bersama", client: "PT WIF Solusi Bersama", title: "Sales Management System", text: "A sales system for industrial diesel fuel distribution. Quotation, Purchase Order, and Invoice modules share one document workflow with automated reminders.", tags: ["Laravel", "Blade", "REST API"] },
-  { img: "/albiker.webp", alt: "Albiker store home page with a motorcycle banner and sign-up form", client: "E-Commerce", title: "Albiker", text: "An online store for motorcycle riding gear, with product pages, a shopping cart, and an admin form for managing products.", tags: ["Product Catalog", "Shopping Cart", "Admin Panel"], wide: true, top: true },
-];
+import Tags from "../components/Tags";
+import { h2, h2small, wrap } from "../components/ui";
+import { projects } from "../lib/projects";
 
 const timeline = [
   { when: "2026 — Present", type: "Full-time", role: "Software Engineer", org: "BRT", text: "Developing and maintaining business applications, implementing workflow-based features, and integrating enterprise systems with SAP Business One." },
@@ -34,6 +30,10 @@ const skills = {
   "DevOps & Tools": ["Git", "Docker", "Linux", "Nginx", "VPS", "Postman", "Swagger", "SAP Business One Service Layer"],
 };
 
+// The four latest jobs and the degree stay visible
+const recent = [...timeline.slice(0, 4), timeline[8]];
+const earlier = timeline.filter((t) => !recent.includes(t));
+
 const revision = [["Quantity", "120", "145"], ["Unit price", "Rp 85.000", "Rp 82.500"], ["Delivery", "12 May", "19 May"]];
 
 const steps = [
@@ -42,25 +42,44 @@ const steps = [
   { icon: "sync", name: "SAP B1 Service Layer", text: "The approved order syncs to SAP Business One." },
 ] as const;
 
-const wrap = "mx-auto max-w-[1200px] px-5 md:px-12";
-const card = "rounded-xl border border-line bg-white p-5 transition-colors hover:border-muted md:p-7";
-const h2 = "font-serif text-[32px] leading-[38px] tracking-[-0.5px] md:text-[52px] md:leading-[58px] md:tracking-[-1px]";
-const h2small = "font-serif text-[28px] leading-[34px] md:text-[40px] md:leading-[46px]";
+const [village, ...others] = projects;
 
-function Tags({ items }: { items: string[] }) {
+// Taken from the CV
+const stats = [
+  { value: "30%", label: "performance gain on the Lecturer Workload (BKD) application" },
+  { value: "17", label: "LLDIKTI regions covered by the SISTER-BKD report filters" },
+  { value: "3.91", label: "GPA out of 4.00, Informatics Engineering" },
+];
+
+const card = "rounded-xl border border-line bg-white text-ink p-5 transition-colors hover:border-muted md:p-7";
+
+function ProjectLink({ slug, title }: { slug: string; title: string }) {
   return (
-    <ul className="flex flex-wrap gap-2">
-      {items.map((t) => <li key={t} className="rounded-full border border-line bg-low px-3 py-1 text-[13px] font-medium">{t}</li>)}
-    </ul>
+    <Link href={`/projects/${slug}`} className="group inline-flex min-h-11 items-center gap-2 text-[13px] font-medium hover:text-olive">
+      View Project<span className="sr-only">: {title}</span>
+      <Icon name="right" className="transition-transform group-hover:translate-x-1" />
+    </Link>
   );
 }
 
-function ProjectLink({ title }: { title: string }) {
+function Timeline({ items }: { items: typeof timeline }) {
   return (
-    <a href={PORTFOLIO} target="_blank" rel="noopener noreferrer" className="group inline-flex min-h-11 items-center gap-2 text-[13px] font-medium hover:text-olive">
-      View Project<span className="sr-only">: {title}</span>
-      <Icon name="right" className="transition-transform group-hover:translate-x-1" />
-    </a>
+    <ol className="flex flex-col gap-9 border-l border-line pl-7">
+      {items.map((t) => (
+        <li key={t.role + t.org} className="relative grid gap-2 sm:grid-cols-8 sm:gap-6">
+          <span aria-hidden="true" className={`absolute top-1 -left-[33px] size-2.5 rounded-full ring-4 ring-canvas ${t.edu ? "border-2 border-olive-dot bg-white" : "bg-olive-dot"}`} />
+          <div className="sm:col-span-3">
+            <p className="eyebrow text-olive">{t.when}</p>
+            {t.type && <p className="mt-1 text-sm text-muted">{t.type}</p>}
+          </div>
+          <div className="sm:col-span-5">
+            <h3 className="text-xl leading-7 font-semibold tracking-tight">{t.role}</h3>
+            <p className="text-[13px] font-medium text-olive">{t.org}</p>
+            <p className="mt-2 text-[15px] leading-6 text-muted">{t.text}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
   );
 }
 
@@ -112,21 +131,16 @@ export default function Page() {
       <main id="top">
         <Hero />
 
-        <section id="projects" className={`${wrap} py-16 md:py-24`}>
+        <section id="projects" className="bg-ink text-canvas">
+        <div className={`${wrap} py-16 md:py-24`}>
           <div className="mb-10 flex flex-col justify-between gap-4 md:flex-row md:items-end">
             <h2 className={h2}>Selected Work</h2>
-            <p className="max-w-sm text-[15px] leading-6 text-muted">Village platforms, order workflows, government reporting, accounting, and e-commerce systems.</p>
+            <p className="max-w-sm text-[15px] leading-6 text-char-muted">Village platforms, order workflows, government reporting, accounting, and e-commerce systems.</p>
           </div>
 
           <div className="grid gap-6 lg:grid-cols-12 lg:gap-8">
             <article className={`${card} grid items-center gap-6 lg:col-span-12 lg:grid-cols-12 lg:gap-8`}>
-              <div className="grid grid-cols-12 items-center gap-3 rounded-lg border border-line bg-low p-3 md:p-5 lg:col-span-7">
-                <div className="col-span-7 flex flex-col gap-3">
-                  <Image src="/village-web.webp" alt="Public village website for Desa Citimun" width={448} height={281} className="h-auto w-full rounded border border-line" />
-                  <Image src="/village-dashboard.webp" alt="e-Village admin dashboard with village statistics" width={389} height={245} className="h-auto w-full rounded border border-line" />
-                </div>
-                <Image src="/village-mobile.webp" alt="Village mobile app home screen" width={422} height={499} className="col-span-5 h-auto w-full" />
-              </div>
+              <div className="overflow-clip rounded-lg border border-line bg-low lg:col-span-7"><Device /></div>
               <div className="flex flex-col gap-4 lg:col-span-5">
                 <p className="eyebrow text-olive">PT Citiasia International</p>
                 <h3 className={h2small}>Smart Village Ecosystem</h3>
@@ -135,8 +149,8 @@ export default function Page() {
                   <li>Interactive data visualization for village statistics</li>
                   <li>Public complaints, community management, and a CMS for news and tourism</li>
                 </ul>
-                <Tags items={["Laravel", "REST API", "RBAC", "Swagger"]} />
-                <ProjectLink title="Smart Village Ecosystem" />
+                <Tags items={village.tags} />
+                <ProjectLink slug={village.slug} title={village.title} />
               </div>
             </article>
 
@@ -150,23 +164,24 @@ export default function Page() {
               <OrderFlow />
             </article>
 
-            {projects.map((p) => (
-              <article key={p.title} className={`${card} flex flex-col gap-4 ${p.wide ? "lg:col-span-7" : "lg:col-span-5"}`}>
+            {others.map((p, i) => (
+              <article key={p.slug} className={`${card} flex flex-col gap-4 ${i % 4 === 0 || i % 4 === 3 ? "lg:col-span-7" : "lg:col-span-5"}`}>
                 <div className="relative h-[190px] overflow-hidden rounded-lg border border-line md:h-[260px]">
-                  <Image src={p.img} alt={p.alt} fill sizes="(min-width: 1024px) 640px, 100vw" className={`object-cover ${p.top ? "object-top" : "object-left-top"}`} />
+                  <Image src={p.shots[0].src} alt={p.shots[0].caption} fill sizes="(min-width: 1024px) 640px, 100vw" className={`object-cover ${p.slug === "albiker" ? "object-top" : "object-left-top"}`} />
                 </div>
                 <div>
                   <p className="eyebrow text-olive">{p.client}</p>
                   <h3 className="mt-1 font-serif text-[26px] leading-8 md:text-[30px] md:leading-9">{p.title}</h3>
                 </div>
-                <p className="max-w-prose text-[15px] leading-6 text-muted">{p.text}</p>
+                <p className="max-w-prose text-[15px] leading-6 text-muted">{p.summary}</p>
                 <div className="mt-auto flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-line pt-4">
                   <Tags items={p.tags} />
-                  <ProjectLink title={p.title} />
+                  <ProjectLink slug={p.slug} title={p.title} />
                 </div>
               </article>
             ))}
           </div>
+        </div>
         </section>
 
         <section id="about" className="border-y border-line bg-low">
@@ -187,6 +202,14 @@ export default function Page() {
                 <p className="shrink-0 font-serif text-[30px] leading-9 italic">M. Raihan A.</p>
               </div>
             </div>
+            <dl className="mt-4 grid gap-8 border-t border-line pt-10 sm:grid-cols-3 lg:col-span-12">
+              {stats.map((s) => (
+                <div key={s.value} className="flex flex-col-reverse justify-end gap-2">
+                  <dt className="max-w-[26ch] text-[15px] leading-6 text-muted">{s.label}</dt>
+                  <dd className="font-serif text-[72px] leading-none tracking-[-2px] tabular-nums md:text-[104px]">{s.value}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
         </section>
 
@@ -195,22 +218,17 @@ export default function Page() {
             <h2 className={h2small}>Experience &amp; Education</h2>
             <Image src="/magang-merdeka.webp" alt="Raihan at the closing event of Magang Merdeka Batch 7, Ditjen Diktisaintek" width={650} height={864} className="h-auto w-full max-w-[320px] rounded-xl" />
           </div>
-          <ol className="flex flex-col gap-9 border-l border-line pl-7 lg:col-span-8">
-            {timeline.map((t) => (
-              <li key={t.role + t.org} className="relative grid gap-2 sm:grid-cols-8 sm:gap-6">
-                <span aria-hidden="true" className={`absolute top-1 -left-[33px] size-2.5 rounded-full ring-4 ring-canvas ${t.edu ? "border-2 border-olive-dot bg-white" : "bg-olive-dot"}`} />
-                <div className="sm:col-span-3">
-                  <p className="eyebrow text-olive">{t.when}</p>
-                  {t.type && <p className="mt-1 text-sm text-muted">{t.type}</p>}
-                </div>
-                <div className="sm:col-span-5">
-                  <h3 className="text-xl leading-7 font-semibold tracking-tight">{t.role}</h3>
-                  <p className="text-[13px] font-medium text-olive">{t.org}</p>
-                  <p className="mt-2 text-[15px] leading-6 text-muted">{t.text}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
+          <div className="lg:col-span-8">
+            <Timeline items={recent} />
+            <details className="group mt-9">
+              <summary className="inline-flex min-h-11 cursor-pointer list-none items-center gap-2 rounded-full border border-line bg-white px-5 text-[13px] font-medium hover:border-ink [&::-webkit-details-marker]:hidden">
+                <span className="group-open:hidden">Show {earlier.length} earlier roles and schools</span>
+                <span className="hidden group-open:inline">Show less</span>
+                <Icon name="down" className="transition-transform group-open:rotate-180" />
+              </summary>
+              <div className="mt-9"><Timeline items={earlier} /></div>
+            </details>
+          </div>
         </section>
 
         <section id="skills" className="border-t border-line">
@@ -228,33 +246,7 @@ export default function Page() {
         </section>
       </main>
 
-      <footer id="contact" className="bg-ink text-canvas">
-        <div className={`${wrap} pt-16 pb-12 md:pt-24`}>
-          <div className="grid items-end gap-8 border-b border-char-line pb-14 lg:grid-cols-12">
-            <div className="flex flex-col gap-4 lg:col-span-7">
-              <h2 className="font-serif text-[36px] leading-[42px] text-balance md:text-[68px] md:leading-[72px] md:tracking-[-1.5px]">
-                Have something meaningful to <span className="text-char-accent italic">build?</span>
-              </h2>
-              <p className="max-w-prose text-[17px] leading-7 text-char-muted">I&apos;m always open to thoughtful projects, technical challenges, and opportunities to build useful software.</p>
-            </div>
-            <div className="flex flex-col gap-4 lg:col-span-5 lg:items-end">
-              <a href={EMAIL} className="group inline-flex items-center justify-center gap-2 rounded-full bg-canvas px-7 py-3.5 text-[13px] font-medium text-ink transition-colors hover:bg-char-accent">
-                Let&apos;s Talk
-                <Icon name="right" className="transition-transform group-hover:translate-x-0.5" />
-              </a>
-              <div className="flex gap-6 text-[13px] font-medium text-char-muted">
-                {[["Email", EMAIL], ["GitHub", "https://github.com/RaihanAlfaiz"], ["LinkedIn", "https://www.linkedin.com/in/raihanalfaiz"]].map(([label, href]) => (
-                  <a key={label} href={href} className="py-3 underline decoration-char-line underline-offset-4 hover:text-canvas">{label}</a>
-                ))}
-              </div>
-            </div>
-          </div>
-          <div className="flex flex-col justify-between gap-2 pt-8 text-sm text-char-muted sm:flex-row">
-            <p>Designed &amp; built by Raihan.</p>
-            <p>&copy; 2026 Muhammad Raihan Alfaiz. All rights reserved.</p>
-          </div>
-        </div>
-      </footer>
+      <Footer />
     </>
   );
 }

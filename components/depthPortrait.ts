@@ -1,4 +1,4 @@
-export const TRAIL = 10;
+export const TRAIL = 11;
 const GLYPHS = " .:-;=+/<>{}*#&@"; // sparse to dense
 
 const VERT = `attribute vec2 p; varying vec2 uv;

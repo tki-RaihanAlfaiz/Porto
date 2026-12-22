@@ -17,15 +17,22 @@ const cubes = [
 // Face rotation and how much light it catches
 const sides = [["0deg", "0deg", 1], ["0deg", "90deg", 0.8], ["0deg", "180deg", 0.7], ["0deg", "-90deg", 0.86], ["90deg", "0deg", 1.12], ["-90deg", "0deg", 0.6]] as const;
 
+const CHAIN = TRAIL - 1; // the last circle belongs to the scroll
+
+const ease = (from: number, to: number, v: number) => {
+  const t = Math.min(Math.max((v - from) / (to - from), 0), 1);
+  return t * t * (3 - 2 * t);
+};
+
 export default function Hero() {
+  const track = useRef<HTMLDivElement>(null);
   const section = useRef<HTMLElement>(null);
-  const stage = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const photo = useRef<HTMLImageElement>(null);
 
   useEffect(() => {
     const root = section.current!;
-    const el = stage.current!;
+    const el = track.current!;
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     let draw: Awaited<ReturnType<typeof createDepthPortrait>> = null;
@@ -51,27 +58,36 @@ export default function Hero() {
         target.y = 0.2 + 0.42 * Math.min(t, 1);
         if (t >= 1) demoDone = true;
       }
-      if (target.on && size < 0.02) for (let i = 0; i < TRAIL; i++) trail.set([target.x, target.y], i * 3);
+      if (target.on && size < 0.02) for (let i = 0; i < CHAIN; i++) trail.set([target.x, target.y], i * 3);
       size += ((target.on ? 1 : 0) - size) * 0.09;
       if (!target.on && size < 0.01) size = 0;
       const speed = Math.hypot(target.x - trail[0], target.y - trail[1]);
       still += ((target.on && speed < 0.02 ? 1 : 0) - still) * 0.035;
-      for (let i = 0; i < TRAIL; i++) {
+      for (let i = 0; i < CHAIN; i++) {
         const lead = i ? [trail[i * 3 - 3], trail[i * 3 - 2]] : [target.x, target.y];
         trail[i * 3] += (lead[0] - trail[i * 3]) * 0.38;
         trail[i * 3 + 1] += (lead[1] - trail[i * 3 + 1]) * 0.38;
-        trail[i * 3 + 2] = size * (0.2 + 0.2 * still) * (1 - (i / TRAIL) * 0.75);
+        trail[i * 3 + 2] = size * (0.2 + 0.2 * still) * (1 - (i / CHAIN) * 0.75);
       }
+      // Scrolling floods the whole figure with the developer version
+      trail.set([0.53, 0.5, ease(0.03, 0.55, s) * 0.95], CHAIN * 3);
+    };
+
+    // 0 when the hero pins, 1 when it lets go
+    const progress = () => {
+      const pinned = el.offsetHeight - root.offsetHeight;
+      return Math.min(Math.max(root.offsetTop / pinned, 0), 1);
     };
 
     const tick = (now: number) => {
-      const ts = Math.min(Math.max(scrollY / root.offsetHeight, 0), 1);
+      const ts = progress();
       x += (tx - x) * 0.06;
       y += (ty - y) * 0.06;
       s += (ts - s) * 0.14;
       el.style.setProperty("--x", x.toFixed(4));
       el.style.setProperty("--y", y.toFixed(4));
       el.style.setProperty("--s", s.toFixed(4));
+      el.style.setProperty("--d", ease(0.3, 0.75, s).toFixed(4));
       moveTrail(now);
       draw?.(x, y, trail, now / 1000);
       const settled = Math.abs(tx - x) + Math.abs(ty - y) + Math.abs(ts - s) < 0.002;
@@ -91,7 +107,7 @@ export default function Hero() {
       wake();
     };
     const onLeave = () => { tx = 0; ty = 0; target.on = false; wake(); };
-    const onScroll = () => { if (scrollY < root.offsetHeight * 1.2) wake(); };
+    const onScroll = () => { if (scrollY < el.offsetHeight * 1.2) wake(); };
     // Without WebGL, or after the GPU drops the context, the plain photo stays.
     const showPhoto = () => { draw = null; canvas.current!.style.opacity = "0"; photo.current!.style.opacity = "1"; };
 
@@ -130,19 +146,20 @@ export default function Hero() {
   }, []);
 
   return (
-    <section ref={section} className="relative h-[600px] overflow-hidden border-b border-line [perspective:1100px] md:h-[calc(100svh-80px)] md:max-h-[900px] md:min-h-[640px]">
-      <div className="absolute inset-x-0 top-0 z-10 mx-auto max-w-[1200px] px-5 pt-8 md:px-12 md:pt-14">
+    <div ref={track} className="hero-track relative motion-safe:h-[200svh]">
+    <section ref={section} className="sticky top-16 h-[calc(100svh-64px)] min-h-[560px] overflow-hidden [perspective:1100px] md:top-20 md:h-[calc(100svh-80px)] md:min-h-[600px]">
+      <div className="hero-text absolute inset-x-0 top-0 z-10 mx-auto max-w-[1200px] px-5 pt-8 md:px-12 md:pt-14">
         <h1 className="eyebrow"><span className="sr-only">Muhammad Raihan Alfaiz, </span>Full Stack Developer</h1>
-        <p className="mt-1 text-[15px] text-muted">Based in Depok, Indonesia</p>
+        <p className="mt-1 text-[15px] opacity-70">Based in Depok, Indonesia</p>
       </div>
 
-      <div ref={stage} className="stage absolute inset-y-0 left-1/2 w-full max-w-[1440px] -ml-[min(50vw,720px)]">
-        <div aria-hidden="true" className="layer wordmark inset-x-0 top-[45%] md:top-[36%] text-center whitespace-nowrap select-none">
+      <div className="stage absolute inset-y-0 left-1/2 w-full max-w-[1440px] -ml-[min(50vw,720px)]">
+        <div aria-hidden="true" className="layer wordmark inset-x-0 bottom-[calc(min(72%,460px)-170px)] md:bottom-auto md:top-[36%] text-center whitespace-nowrap select-none">
           {[..."PORTFOLIO"].map((c, i) => <span key={i} style={{ "--i": i } as CSSProperties}>{c}</span>)}
         </div>
 
         {/* Runs past the bottom edge so tilting never shows where the photo ends. */}
-        <div className="layer portrait -bottom-10 left-1/2 aspect-[1493/1400] h-[72%] md:h-[90%]">
+        <div className="layer portrait -bottom-10 left-1/2 aspect-[1493/1400] h-[min(72%,460px)] md:h-[min(90%,860px)]">
           <Image ref={photo} src="/portrait.webp" alt="Portrait of Muhammad Raihan Alfaiz" fill preload unoptimized className="object-contain" />
           <canvas ref={canvas} aria-hidden="true" className="absolute inset-0 size-full opacity-0" />
         </div>
@@ -158,10 +175,13 @@ export default function Hero() {
         ))}
       </div>
 
-      <a href="#projects" className="absolute right-3 bottom-3 z-10 flex min-h-11 min-w-11 items-center justify-center gap-2 text-[13px] font-medium hover:text-olive md:right-[max(3rem,calc(50%-552px))] md:bottom-6">
+      <div aria-hidden="true" className="hero-floor pointer-events-none absolute inset-x-0 bottom-0 h-1/4" />
+
+      <a href="#projects" className="hero-text absolute right-3 bottom-3 z-10 flex min-h-11 min-w-11 items-center justify-center gap-2 text-[13px] font-medium hover:underline md:right-[max(3rem,calc(50%-552px))] md:bottom-6">
         <span className="sr-only md:not-sr-only">Scroll down</span>
         <Icon name="down" />
       </a>
     </section>
+    </div>
   );
 }

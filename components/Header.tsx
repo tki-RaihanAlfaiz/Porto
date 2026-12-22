@@ -19,18 +19,18 @@ export default function Header() {
   return (
     <header className={`sticky top-0 z-40 border-b transition-colors ${scrolled || open ? "border-line bg-white" : "border-transparent bg-canvas"}`}>
       <div className="mx-auto flex h-16 max-w-[1200px] items-center justify-between px-5 md:h-20 md:px-12">
-        <a href="#top" className="font-serif text-[30px] leading-9 tracking-tight">
+        <a href="/#top" className="font-serif text-[30px] leading-9 tracking-tight">
           Raihan<span className="text-olive">.</span>
         </a>
         <div className="flex items-center gap-2 md:gap-8">
           <nav aria-label="Primary" className="hidden gap-8 md:flex">
             {links.map((l) => (
-              <a key={l} href={`#${l.toLowerCase()}`} className="text-[13px] font-medium text-muted underline-offset-4 transition-colors hover:text-ink hover:underline">
+              <a key={l} href={`/#${l.toLowerCase()}`} className="text-[13px] font-medium text-muted underline-offset-4 transition-colors hover:text-ink hover:underline">
                 {l}
               </a>
             ))}
           </nav>
-          <a href="#contact" className="rounded-full border border-line bg-white px-4 py-2 text-[13px] font-medium transition-colors hover:border-ink">
+          <a href="/#contact" className="rounded-full border border-line bg-white px-4 py-2 text-[13px] font-medium transition-colors hover:border-ink">
             Let&apos;s Talk
           </a>
           <button
@@ -47,7 +47,7 @@ export default function Header() {
       </div>
       <nav id="mobile-nav" aria-label="Mobile" className={`${open ? "flex" : "hidden"} flex-col border-t border-line px-5 py-2 md:hidden`}>
         {links.map((l) => (
-          <a key={l} href={`#${l.toLowerCase()}`} onClick={() => setOpen(false)} className="py-3 text-sm font-medium">
+          <a key={l} href={`/#${l.toLowerCase()}`} onClick={() => setOpen(false)} className="py-3 text-sm font-medium">
             {l}
           </a>
         ))}
