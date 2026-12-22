@@ -1,0 +1,94 @@
+@import "tailwindcss" source("../");
+@source not "../stitch";
+
+/* Design tokens from the Stitch project */
+@theme {
+  --color-canvas: #f8f7f4;
+  --color-ink: #1c1c1a;
+  --color-muted: #5e5f5a;
+  --color-line: #e6e4de;
+  --color-low: #f2f1ea;
+  --color-olive: #596244;
+  --color-olive-dot: #727b5b;
+  --color-olive-soft: #ecf5ce;
+  --color-char-line: #30312d;
+  --color-char-muted: #c8c7c1;
+  --color-char-accent: #a6af8c;
+
+  --font-serif: var(--font-instrument-serif), serif;
+  --font-sans: var(--font-instrument-sans), sans-serif;
+  --font-mono: var(--font-spline-mono), monospace;
+  --font-wordmark: var(--font-barlow), sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+section[id], footer[id] { scroll-margin-top: 72px; }
+:focus-visible { outline: 2px solid var(--color-olive); outline-offset: 3px; }
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.8px;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+/* 3D hero: --x and --y run from -1 to 1 (pointer), --s from 0 to 1 (scroll) */
+.stage {
+  --x: 0;
+  --y: 0;
+  --s: 0;
+  transform-style: preserve-3d;
+  transform: rotateX(calc(var(--y) * -5deg)) rotateY(calc(var(--x) * 8deg));
+}
+.layer { position: absolute; will-change: transform; }
+.wordmark {
+  font-family: var(--font-wordmark);
+  font-weight: 800;
+  font-size: clamp(4.75rem, 22vw, 18.5rem);
+  line-height: 0.84;
+  letter-spacing: -0.025em;
+  transform: translateZ(-140px) translateY(calc(var(--s) * -90px)) scale(1.12);
+}
+.wordmark span {
+  display: inline-block;
+  animation: letter 700ms cubic-bezier(0.2, 0, 0, 1) backwards;
+  animation-delay: calc(var(--i) * 45ms);
+}
+@keyframes letter {
+  from { opacity: 0; transform: translateY(40%) rotateX(-70deg); }
+}
+.portrait { transform: translateX(-50%) translateZ(30px) scale(calc(1 + var(--s) * 0.06)); }
+.cube {
+  width: var(--c);
+  height: var(--c);
+  transform-style: preserve-3d;
+  transform: translateY(calc(var(--s) * var(--lift))) translateZ(var(--z))
+    rotateX(calc(var(--rx) - var(--y) * 28deg + var(--s) * 70deg))
+    rotateY(calc(var(--ry) + var(--x) * 42deg + var(--s) * 150deg));
+}
+.cube > div {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 9%;
+  backface-visibility: hidden;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.14);
+}
+.cube svg { width: 56%; }
+
+/* The approval path fills as the card scrolls into view; full where unsupported */
+.flow-line { transform-origin: top; }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .flow-line { animation: flow linear both; animation-timeline: view(); animation-range: entry 60% cover 50%; }
+  }
+}
+@keyframes flow { from { transform: scaleY(0); } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .wordmark span { animation: none; }
+}

@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Muhammad Raihan Alfaiz — Full Stack Developer (Mobile)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .hero-wordmark {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 800;
+      font-size: clamp(4.75rem, 23vw, 6.25rem);
+      line-height: 0.85;
+      letter-spacing: -0.025em;
+      user-select: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-primary-container selection:text-light-on-primary-container">
+
+  <!-- A. NAVIGATION (Mobile) -->
+  <header id="mobile-header" class="sticky top-0 z-40 bg-light-surface border-b border-light-outline-variant">
+    <div class="px-5 h-16 flex items-center justify-between gap-gutter-md">
+      <a href="#top" class="font-headline text-headline-md text-light-on-surface tracking-tight" data-design-text-token="headline-md">
+        Raihan<span class="text-light-primary">.</span>
+      </a>
+
+      <div class="flex items-center gap-gutter-sm">
+        <a
+          href="#contact"
+          data-component-id="button-secondary"
+          data-component-type="button"
+          data-component-variant="secondary"
+          class="inline-flex items-center justify-center px-3.5 py-1.5 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-md whitespace-nowrap"
+        >
+          <span data-design-text-token="label-md">Let's Talk</span>
+        </a>
+
+        <!-- COMPONENT: button-icon -->
+        <button
+          id="menu-toggle"
+          data-component-id="button-icon"
+          data-component-type="button"
+          data-component-variant="icon"
+          type="button"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          class="inline-flex items-center justify-center w-10 h-10 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface transition-colors duration-state-change ease-state-change hover:border-light-on-surface"
+        >
+          <span id="menu-icon" class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Collapsible Mobile Menu -->
+    <nav id="mobile-nav" aria-label="Mobile" class="hidden px-5 pb-5 pt-2 border-t border-light-outline-variant bg-light-surface-container-lowest flex-col gap-3">
+      <a href="#about" class="py-1.5 font-label text-label-md text-light-on-surface" data-design-text-token="label-md">About</a>
+      <a href="#projects" class="py-1.5 font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Projects</a>
+      <a href="#experience" class="py-1.5 font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Experience</a>
+      <a href="#contact" class="py-1.5 font-label text-label-md text-light-primary" data-design-text-token="label-md">Contact</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- B. HERO SECTION (3-Layer Oversized Typography + Large Foreground Portrait) -->
+    <section class="relative overflow-hidden bg-light-surface border-b border-light-outline-variant min-h-[580px] flex flex-col justify-between">
+      <!-- Upper-Left Introductory Text -->
+      <div class="relative z-30 px-5 pt-8 flex flex-col gap-1">
+        <span
+          data-component-id="typography-label"
+          data-component-type="typography"
+          data-component-variant="label"
+          data-design-text-token="mono-sm"
+          class="font-mono text-mono-sm uppercase text-light-on-surface"
+        >FULL STACK DEVELOPER</span>
+        <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Based in Depok, Indonesia</span>
+      </div>
+
+      <!-- Layer 2 + Layer 3: Oversized PORTFOLIO behind large centered foreground portrait -->
+      <div class="relative flex-1 flex items-center justify-center w-full py-12">
+        <div class="relative z-10 w-full flex items-center justify-center overflow-hidden pointer-events-none -mt-12" aria-hidden="true">
+          <span class="hero-wordmark uppercase text-ink whitespace-nowrap text-center block">PORTFOLIO</span>
+        </div>
+
+        <div class="absolute inset-x-0 -bottom-[44px] z-20 flex justify-center items-end pointer-events-none">
+          <div class="w-[270px] h-[400px] flex items-end justify-center">
+            <img src="../../assets/portrait.webp" width="321" height="468" alt="Portrait of Muhammad Raihan Alfaiz" class="w-full h-full object-contain object-bottom">
+          </div>
+        </div>
+      </div>
+
+      <!-- Lower-Right Scroll Indicator -->
+      <div class="relative z-30 px-5 pb-6 flex items-center justify-end">
+        <a href="#projects" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-on-surface" data-design-text-token="label-md">
+          <span class="sr-only">Scroll down</span>
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">south</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- C. SELECTED PROJECTS -->
+    <section id="projects" class="px-5 py-section-sm border-b border-light-outline-variant flex flex-col gap-gutter-lg">
+      <div class="flex flex-col gap-gutter-xs">
+        <span class="font-mono text-mono-sm uppercase text-light-primary" data-design-text-token="mono-sm">SELECTED WORK</span>
+        <h2 class="font-headline text-display-lg-mobile text-light-on-surface" data-design-text-token="display-lg-mobile">Selected Work</h2>
+        <p class="font-body text-body-md leading-relaxed text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+          Village platforms, government reporting, accounting, sales, and e-commerce systems.
+        </p>
+      </div>
+
+      <div class="flex flex-col gap-gutter-lg">
+        <!-- Featured Project 1 -->
+        <article
+          data-component-id="card-action"
+          data-component-type="card"
+          data-component-variant="action"
+          class="flex flex-col gap-gutter-md bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-5"
+        >
+          <div class="w-full rounded-md bg-light-surface-container-low border border-light-outline-variant p-3 flex flex-col gap-2.5">
+            <div class="grid grid-cols-12 gap-3 items-center">
+              <div class="col-span-7 flex flex-col gap-3">
+                <img src="../../assets/village-web.webp" width="448" height="281" alt="Public village website for Desa Citimun" loading="lazy" class="w-full h-auto rounded-sm border border-light-outline-variant">
+                <img src="../../assets/village-dashboard.webp" width="389" height="245" alt="e-Village admin dashboard with village statistics" loading="lazy" class="w-full h-auto rounded-sm border border-light-outline-variant">
+              </div>
+              <div class="col-span-5">
+                <img src="../../assets/village-mobile.webp" width="422" height="499" alt="Village mobile app home screen" loading="lazy" class="w-full h-auto">
+              </div>
+            </div>
+          </div>
+
+          <header class="flex flex-col gap-gutter-xs">
+            <span class="font-mono text-mono-sm uppercase text-light-primary" data-design-text-token="mono-sm">FEATURED · PT CITIASIA INTERNATIONAL</span>
+            <h3 class="font-headline text-headline-lg-mobile text-light-on-surface" data-design-text-token="headline-lg-mobile">Smart Village Ecosystem</h3>
+          </header>
+
+          <p class="font-body text-body-md leading-relaxed text-light-on-surface/85 text-pretty" data-design-text-token="body-md">
+            End-to-end development of a web and mobile platform for villages: an admin dashboard, a public web profile, and REST APIs for the marketplace and community modules.
+          </p>
+
+          <footer class="pt-gutter-md border-t border-light-outline-variant flex flex-col gap-gutter-md">
+            <div class="flex flex-wrap gap-2">
+              <span data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="inline-flex items-center px-3 py-1 rounded-full border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-label text-label-md whitespace-nowrap"><span data-design-text-token="label-md">Laravel</span></span>
+              <span data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="inline-flex items-center px-3 py-1 rounded-full border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-label text-label-md whitespace-nowrap"><span data-design-text-token="label-md">REST API</span></span>
+              <span data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="inline-flex items-center px-3 py-1 rounded-full border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-label text-label-md whitespace-nowrap"><span data-design-text-token="label-md">RBAC</span></span>
+              <span data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="inline-flex items-center px-3 py-1 rounded-full border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-label text-label-md whitespace-nowrap"><span data-design-text-token="label-md">Swagger</span></span>
+            </div>
+            <a href="https://bit.ly/Portfolio_RaihanAlfaiz" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-between font-label text-label-md text-light-on-surface">
+              <span data-design-text-token="label-md">Explore Project</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+            </a>
+          </footer>
+        </article>
+
+        <article
+          data-component-id="card-action"
+          data-component-type="card"
+          data-component-variant="action"
+          class="flex flex-col gap-gutter-md bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-5"
+        >
+            <img src="../../assets/sister-bkd.webp" width="717" height="537" alt="SISTER dashboard with a map of lecturer workload data across Indonesia" loading="lazy" class="w-full h-[180px] object-cover object-left-top rounded-md border border-light-outline-variant">
+            <header class="flex flex-col gap-gutter-xs">
+              <span class="font-mono text-mono-sm uppercase text-light-primary" data-design-text-token="mono-sm">Kemendikti Saintek</span>
+              <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">SISTER-BKD</h3>
+            </header>
+            <p class="font-body text-body-md leading-relaxed text-light-on-surface/85 text-pretty" data-design-text-token="body-md">
+              A lecturer workload (BKD) dashboard for reporting and data analysis, with filters for PTN-BH, PTN-BLU, and PTS LLDIKTI across regions 1–17.
+            </p>
+          <footer class="pt-gutter-md border-t border-light-outline-variant flex flex-col gap-gutter-md">
+            <div class="flex flex-wrap gap-2">
+              <span data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="inline-flex items-center px-3 py-1 rounded-full border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-label text-label-md whitespace-nowrap"><span data-design-text-token="label-md">Laravel</span></span>
+              <span data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="inline-flex items-center px-3 py-1 rounded-full border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-label text-label-md whitespace-nowrap"><span data-design-text-token="label-md">Dashboard</span></span>
+              <span data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="inline-flex items-center px-3 py-1 rounded-full border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-label text-label-md whitespace-nowrap"><span data-design-text-token="label-md">Data Reporting</span></span>
+            </div>
+            <a href="https://bit.ly/Portfolio_RaihanAlfaiz" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-between font-label text-label-md text-light-on-surface">
+              <span data-design-text-token="label-md">View Project</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+            </a>
+          </footer>
+        </article>
+
+        <article
+          data-component-id="card-action"
+          data-component-type="card"
+          data-component-variant="action"
+          class="flex flex-col gap-gutter-md bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-5"
+        >
+            <img src="../../assets/accounting.webp" width="817" height="372" alt="Worksheet page of the accounting system for PT Tata Data Global" loading="lazy" class="w-full h-[180px] object-cover object-left-top rounded-md border border-light-outline-variant">
+            <header class="flex flex-col gap-gutter-xs">
+              <span class="font-mono text-mono-sm uppercase text-light-primary" data-design-text-token="mono-sm">PT Tata Data Global</span>
+              <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Accounting Information System</h3>
+            </header>
+            <p class="font-body text-body-md leading-relaxed text-light-on-surface/85 text-pretty" data-design-text-token="body-md">
+              General Ledger, Worksheet, Income Statement, and Balance Sheet in one system, with Excel import/export and automated ledger mapping.
+            </p>
+          <footer class="pt-gutter-md border-t border-light-outline-variant flex flex-col gap-gutter-md">
+            <div class="flex flex-wrap gap-2">
+              <span data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="inline-flex items-center px-3 py-1 rounded-full border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-label text-label-md whitespace-nowrap"><span data-design-text-token="label-md">Excel Import/Export</span></span>
+              <span data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="inline-flex items-center px-3 py-1 rounded-full border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-label text-label-md whitespace-nowrap"><span data-design-text-token="label-md">RBAC</span></span>
+              <span data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="inline-flex items-center px-3 py-1 rounded-full border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-label text-label-md whitespace-nowrap"><span data-design-text-token="label-md">Reporting</span></span>
+            </div>
+            <a href="https://bit.ly/Portfolio_RaihanAlfaiz" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-between font-label text-label-md text-light-on-surface">
+              <span data-design-text-token="label-md">View Project</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+            </a>
+          </footer>
+        </article>
+
+        <article
+          data-component-id="card-action"
+          data-component-type="card"
+          data-component-variant="action"
+          class="flex flex-col gap-gutter-md bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-5"
+        >
+            <img src="../../assets/sales-management.webp" width="890" height="411" alt="Public home page of PT WIF Solusi Bersama" loading="lazy" class="w-full h-[180px] object-cover object-left-top rounded-md border border-light-outline-variant">
+            <header class="flex flex-col gap-gutter-xs">
+              <span class="font-mono text-mono-sm uppercase text-light-primary" data-design-text-token="mono-sm">PT WIF Solusi Bersama</span>
+              <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Sales Management System</h3>
+            </header>
+            <p class="font-body text-body-md leading-relaxed text-light-on-surface/85 text-pretty" data-design-text-token="body-md">
+              A sales system for industrial diesel fuel distribution. Quotation, Purchase Order, and Invoice modules share one document workflow with automated reminders.
+            </p>
+          <footer class="pt-gutter-md border-t border-light-outline-variant flex flex-col gap-gutter-md">
+            <div class="flex flex-wrap gap-2">
+              <span data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="inline-flex items-center px-3 py-1 rounded-full border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-label text-label-md whitespace-nowrap"><span data-design-text-token="label-md">Laravel</span></span>
+              <span data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="inline-flex items-center px-3 py-1 rounded-full border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-label text-label-md whitespace-nowrap"><span data-design-text-token="label-md">Blade</span></span>
+              <span data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="inline-flex items-center px-3 py-1 rounded-full border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-label text-label-md whitespace-nowrap"><span data-design-text-token="label-md">REST API</span></span>
+            </div>
+            <a href="https://bit.ly/Portfolio_RaihanAlfaiz" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-between font-label text-label-md text-light-on-surface">
+              <span data-design-text-token="label-md">View Project</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+            </a>
+          </footer>
+        </article>
+
+        <article
+          data-component-id="card-action"
+          data-component-type="card"
+          data-component-variant="action"
+          class="flex flex-col gap-gutter-md bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-5"
+        >
+            <img src="../../assets/albiker.webp" width="766" height="367" alt="Albiker store home page with a motorcycle banner and sign-up form" loading="lazy" class="w-full h-[180px] object-cover object-top rounded-md border border-light-outline-variant">
+            <header class="flex flex-col gap-gutter-xs">
+              <span class="font-mono text-mono-sm uppercase text-light-primary" data-design-text-token="mono-sm">E-Commerce</span>
+              <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Albiker</h3>
+            </header>
+            <p class="font-body text-body-md leading-relaxed text-light-on-surface/85 text-pretty" data-design-text-token="body-md">
+              An online store for motorcycle riding gear, with product pages, a shopping cart, and an admin form for managing products.
+            </p>
+          <footer class="pt-gutter-md border-t border-light-outline-variant flex flex-col gap-gutter-md">
+            <div class="flex flex-wrap gap-2">
+              <span data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="inline-flex items-center px-3 py-1 rounded-full border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-label text-label-md whitespace-nowrap"><span data-design-text-token="label-md">Product Catalog</span></span>
+              <span data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="inline-flex items-center px-3 py-1 rounded-full border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-label text-label-md whitespace-nowrap"><span data-design-text-token="label-md">Shopping Cart</span></span>
+              <span data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="inline-flex items-center px-3 py-1 rounded-full border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-label text-label-md whitespace-nowrap"><span data-design-text-token="label-md">Admin Panel</span></span>
+            </div>
+            <a href="https://bit.ly/Portfolio_RaihanAlfaiz" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-between font-label text-label-md text-light-on-surface">
+              <span data-design-text-token="label-md">View Project</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+            </a>
+          </footer>
+        </article>
+      </div>
+    </section>
+
+    <!-- D. ABOUT SECTION (Subtle Tonal Band) -->
+    <section id="about" class="bg-light-surface-container-low px-5 py-section-sm border-b border-light-outline-variant flex flex-col gap-5">
+      <div class="flex flex-col gap-2">
+        <span class="font-mono text-mono-sm uppercase text-light-primary" data-design-text-token="mono-sm">A LITTLE ABOUT ME</span>
+        <h2 class="font-headline text-display-lg-mobile text-light-on-surface text-balance" data-design-text-token="display-lg-mobile">
+          Curiosity drives the code. Purpose drives the product.
+        </h2>
+      </div>
+
+      <div class="flex flex-col gap-3.5">
+        <p class="font-body text-body-md leading-relaxed text-light-on-surface text-pretty" data-design-text-token="body-md">
+          I am an Informatics Engineering graduate from Jakarta Global University with a 3.91/4.00 GPA, specializing in full-stack web and mobile development. I work with Laravel, NestJS, React, Next.js, Vue.js, and Flutter.
+        </p>
+        <p class="font-body text-body-md leading-relaxed text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+          I have hands-on experience designing scalable RESTful APIs, integrating complex frontend-backend systems, and developing enterprise-level projects. I am seeking a full-time role at an innovative company.
+        </p>
+      </div>
+
+      <div class="p-4 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-1">
+        <span class="font-mono text-mono-sm uppercase text-light-primary" data-design-text-token="mono-sm">CODING STYLE</span>
+        <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">My coding style reflects my personality.</span>
+      </div>
+
+      <dl class="pt-4 border-t border-light-outline-variant flex flex-col gap-2.5">
+        <div class="flex items-center gap-gutter-sm text-light-on-surface-variant">
+          <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">location_on</span>
+          <dd class="font-body text-body-sm text-light-on-surface/85" data-design-text-token="body-sm">Based in Depok, Indonesia</dd>
+        </div>
+        <div class="flex items-center gap-gutter-sm text-light-on-surface-variant">
+          <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">school</span>
+          <dd class="font-body text-body-sm text-light-on-surface/85" data-design-text-token="body-sm">Informatics Engineering</dd>
+        </div>
+        <div class="flex items-center gap-gutter-sm text-light-on-surface-variant">
+          <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">terminal</span>
+          <dd class="font-body text-body-sm text-light-on-surface/85" data-design-text-token="body-sm">Full-stack web and mobile development</dd>
+        </div>
+      </dl>
+    </section>
+
+    <!-- E. EXPERIENCE SECTION (Structured Timeline) -->
+    <section id="experience" class="px-5 py-section-sm border-b border-light-outline-variant flex flex-col gap-6">
+      <div class="flex flex-col gap-1.5">
+        <span class="font-mono text-mono-sm uppercase text-light-primary" data-design-text-token="mono-sm">BACKGROUND</span>
+        <h2 class="font-headline text-headline-lg-mobile text-light-on-surface" data-design-text-token="headline-lg-mobile">Experience &amp; Education</h2>
+      </div>
+      <img src="../../assets/team-citiasia.webp" width="501" height="667" alt="Developers working together at PT Citiasia International" loading="lazy" class="w-full h-[260px] object-cover rounded-lg">
+
+      <div class="relative pl-6 border-l border-light-outline-variant flex flex-col gap-7">
+        <div class="relative flex flex-col gap-1.5">
+          <span class="absolute -left-[29px] top-1.5 w-2.5 h-2.5 rounded-full bg-olive-accent ring-4 ring-light-surface" aria-hidden="true"></span>
+          <span class="font-mono text-mono-sm text-light-primary uppercase tabular-nums" data-design-text-token="mono-sm">APR 2026 — AUG 2026 · Remote</span>
+          <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Fullstack Web Developer</h3>
+          <p class="font-label text-label-md text-light-primary" data-design-text-token="label-md">Innovation Project</p>
+          <p class="font-body text-body-md leading-relaxed text-light-on-surface-variant text-pretty pt-1" data-design-text-token="body-md">
+            Developed and maintained enterprise ERP and Vehicle Tracking applications using Next.js, Laravel, and CodeIgniter, and managed Linux VPS deployment and monitoring.
+          </p>
+        </div>
+
+        <div class="relative flex flex-col gap-1.5">
+          <span class="absolute -left-[29px] top-1.5 w-2.5 h-2.5 rounded-full bg-olive-accent ring-4 ring-light-surface" aria-hidden="true"></span>
+          <span class="font-mono text-mono-sm text-light-primary uppercase tabular-nums" data-design-text-token="mono-sm">AUG 2025 — DEC 2025</span>
+          <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Fullstack Developer</h3>
+          <p class="font-label text-label-md text-light-primary" data-design-text-token="label-md">PT Citiasia International</p>
+          <p class="font-body text-body-md leading-relaxed text-light-on-surface-variant text-pretty pt-1" data-design-text-token="body-md">
+            Developed RESTful APIs with Laravel for web and mobile, built admin dashboards and landing pages, and implemented authentication and role-based access control.
+          </p>
+        </div>
+
+        <div class="relative flex flex-col gap-1.5">
+          <span class="absolute -left-[29px] top-1.5 w-2.5 h-2.5 rounded-full bg-olive-accent ring-4 ring-light-surface" aria-hidden="true"></span>
+          <span class="font-mono text-mono-sm text-light-primary uppercase tabular-nums" data-design-text-token="mono-sm">MAY 2025 — AUG 2026 · Freelance</span>
+          <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Fullstack Developer</h3>
+          <p class="font-label text-label-md text-light-primary" data-design-text-token="label-md">PT WIF Solusi Bersama</p>
+          <p class="font-body text-body-md leading-relaxed text-light-on-surface-variant text-pretty pt-1" data-design-text-token="body-md">
+            Built a Sales Management System with Quotation, Purchase Order, and Invoice modules on a modular Laravel architecture.
+          </p>
+        </div>
+
+        <div class="relative flex flex-col gap-1.5">
+          <span class="absolute -left-[29px] top-1.5 w-2.5 h-2.5 rounded-full bg-olive-accent ring-4 ring-light-surface" aria-hidden="true"></span>
+          <span class="font-mono text-mono-sm text-light-primary uppercase tabular-nums" data-design-text-token="mono-sm">FEB 2025 — JUN 2025 · Freelance</span>
+          <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Fullstack Developer</h3>
+          <p class="font-label text-label-md text-light-primary" data-design-text-token="label-md">PT Tata Data Global</p>
+          <p class="font-body text-body-md leading-relaxed text-light-on-surface-variant text-pretty pt-1" data-design-text-token="body-md">
+            Led end-to-end development of a custom Accounting Information System with financial modules, Excel import/export, and audit-ready permissions.
+          </p>
+        </div>
+
+        <div class="relative flex flex-col gap-1.5">
+          <span class="absolute -left-[29px] top-1.5 w-2.5 h-2.5 rounded-full bg-olive-accent ring-4 ring-light-surface" aria-hidden="true"></span>
+          <span class="font-mono text-mono-sm text-light-primary uppercase tabular-nums" data-design-text-token="mono-sm">SEP 2024 — JAN 2025</span>
+          <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Fullstack Developer (SISTER-BKD)</h3>
+          <p class="font-label text-label-md text-light-primary" data-design-text-token="label-md">Kemendikti Saintek</p>
+          <p class="font-body text-body-md leading-relaxed text-light-on-surface-variant text-pretty pt-1" data-design-text-token="body-md">
+            Developed and optimized the BKD dashboard, its database integration, and its filtering and reporting features.
+          </p>
+        </div>
+
+        <div class="relative flex flex-col gap-1.5">
+          <span class="absolute -left-[29px] top-1.5 w-2.5 h-2.5 rounded-full bg-olive-accent ring-4 ring-light-surface" aria-hidden="true"></span>
+          <span class="font-mono text-mono-sm text-light-primary uppercase tabular-nums" data-design-text-token="mono-sm">MAR 2024 — AUG 2024</span>
+          <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Junior Web Developer</h3>
+          <p class="font-label text-label-md text-light-primary" data-design-text-token="label-md">ITIC Jakarta Global University</p>
+          <p class="font-body text-body-md leading-relaxed text-light-on-surface-variant text-pretty pt-1" data-design-text-token="body-md">
+            Developed and maintained web applications, and handled troubleshooting, debugging, and testing.
+          </p>
+        </div>
+
+        <div class="relative flex flex-col gap-1.5">
+          <span class="absolute -left-[29px] top-1.5 w-2.5 h-2.5 rounded-full bg-olive-accent ring-4 ring-light-surface" aria-hidden="true"></span>
+          <span class="font-mono text-mono-sm text-light-primary uppercase tabular-nums" data-design-text-token="mono-sm">JAN 2021 — JUL 2021 · Internship</span>
+          <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Web Developer</h3>
+          <p class="font-label text-label-md text-light-primary" data-design-text-token="label-md">Jakarta Global University</p>
+          <p class="font-body text-body-md leading-relaxed text-light-on-surface-variant text-pretty pt-1" data-design-text-token="body-md">
+            Improved the performance of the Lecturer Workload (BKD) application by 30% and built a landing page for the Informatics Engineering program.
+          </p>
+        </div>
+
+        <div class="relative flex flex-col gap-1.5">
+          <span class="absolute -left-[29px] top-1.5 w-2.5 h-2.5 rounded-full bg-light-surface-container-lowest border-2 border-light-outline-variant ring-4 ring-light-surface" aria-hidden="true"></span>
+          <span class="font-mono text-mono-sm text-light-primary uppercase tabular-nums" data-design-text-token="mono-sm">SEP 2022 — AUG 2026 · Education</span>
+          <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Bachelor of Informatics Engineering</h3>
+          <p class="font-label text-label-md text-light-primary" data-design-text-token="label-md">Jakarta Global University</p>
+          <p class="font-body text-body-md leading-relaxed text-light-on-surface-variant text-pretty pt-1" data-design-text-token="body-md">
+            GPA 3.91 / 4.00. Thesis: a white-label smart village platform using microservices architecture (case study: PT Citiasia, Inc.).
+          </p>
+        </div>
+
+        <div class="relative flex flex-col gap-1.5">
+          <span class="absolute -left-[29px] top-1.5 w-2.5 h-2.5 rounded-full bg-light-surface-container-lowest border-2 border-light-outline-variant ring-4 ring-light-surface" aria-hidden="true"></span>
+          <span class="font-mono text-mono-sm text-light-primary uppercase tabular-nums" data-design-text-token="mono-sm">JUL 2019 — JUN 2022 · Education</span>
+          <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Software Engineering</h3>
+          <p class="font-label text-label-md text-light-primary" data-design-text-token="label-md">SMK Plus Pelita Nusantara</p>
+          <p class="font-body text-body-md leading-relaxed text-light-on-surface-variant text-pretty pt-1" data-design-text-token="body-md">
+            2nd best student in the Software Engineering program.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- F. SKILLS SECTION -->
+    <section id="skills" class="px-5 py-section-sm flex flex-col gap-5">
+      <div class="flex flex-col gap-1.5">
+        <span class="font-mono text-mono-sm uppercase text-light-primary" data-design-text-token="mono-sm">TOOLKIT</span>
+        <h2 class="font-headline text-headline-lg-mobile text-light-on-surface" data-design-text-token="headline-lg-mobile">Tools I work with</h2>
+      </div>
+
+      <div class="flex flex-col divide-y divide-light-outline-variant border-t border-b border-light-outline-variant">
+        <div class="py-3.5 flex flex-col gap-2">
+          <h3 class="font-mono text-mono-sm uppercase text-light-on-surface-variant" data-design-text-token="mono-sm">Frontend</h3>
+          <div class="flex flex-wrap gap-2">
+            <span data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="inline-flex items-center px-3 py-1 rounded-full border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-label text-label-md whitespace-nowrap"><span data-design-text-token="label-md">HTML</span></span>
+            <span data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="inline-flex items-center px-3 py-1 rounded-full border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-label text-label-md whitespace-nowrap"><span data-design-text-token="label-md">CSS</span></span>
+            <span data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="inline-flex items-center px-3 py-1 rounded-full border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-label text-label-md whitespace-nowrap"><span data-design-text-token="label-md">JavaScript</span></span>
+            <span data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="inline-flex items-center px-3 py-1 rounded-full border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-label text-label-md whitespace-nowrap"><span data-design-text-token="label-md">TypeScript</span></span>
+            <span data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="inline-flex items-center px-3 py-1 rounded-full border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-label text-label-md whitespace-nowrap"><span data-design-text-token="label-md">React.js</span></span>
+            <span data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="inline-flex items-center px-3 py-1 rounded-full border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-label text-label-md whitespace-nowrap"><span data-design-text-token="label-md">Next.js</span></span>
+            <span data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="inline-flex items-center px-3 py-1 rounded-full border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-label text-label-md whitespace-nowrap"><span data-design-text-token="label-md">Vue.js</span></span>
+            <span data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="inline-flex items-center px-3 py-1 rounded-full border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-label text-label-md whitespace-nowrap"><span data-design-text-token="label-md">Tailwind CSS</span></span>
+          </div>
+        </div>
+
+        <div class="py-3.5 flex flex-col gap-2">
+          <h3 class="font-mono text-mono-sm uppercase text-light-on-surface-variant" data-design-text-token="mono-sm">Backend</h3>
+          <div class="flex flex-wrap gap-2">
+            <span data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="inline-flex items-center px-3 py-1 rounded-full border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-label text-label-md whitespace-nowrap"><span data-design-text-token="label-md">PHP</span></span>
+            <span data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="inline-flex items-center px-3 py-1 rounded-full border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-label text-label-md whitespace-nowrap"><span data-design-text-token="label-md">Laravel</span></span>
+            <span data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="inline-flex items-center px-3 py-1 rounded-full border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-label text-label-md whitespace-nowrap"><span data-design-text-token="label-md">CodeIgniter</span></span>
+            <span data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="inline-flex items-center px-3 py-1 rounded-full border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-label text-label-md whitespace-nowrap"><span data-design-text-token="label-md">Node.js</span></span>
+            <span data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="inline-flex items-center px-3 py-1 rounded-full border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-label text-label-md whitespace-nowrap"><span data-design-text-token="label-md">NestJS</span></span>
+            <span data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="inline-flex items-center px-3 py-1 rounded-full border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-label text-label-md whitespace-nowrap"><span data-design-text-token="label-md">REST API</span></span>
+          </div>
+        </div>
+
+        <div class="py-3.5 flex flex-col gap-2">
+          <h3 class="font-mono text-mono-sm uppercase text-light-on-surface-variant" data-design-text-token="mono-sm">Database</h3>
+          <div class="flex flex-wrap gap-2">
+            <span data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="inline-flex items-center px-3 py-1 rounded-full border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-label text-label-md whitespace-nowrap"><span data-design-text-token="label-md">MySQL</span></span>
+            <span data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="inline-flex items-center px-3 py-1 rounded-full border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-label text-label-md whitespace-nowrap"><span data-design-text-token="label-md">PostgreSQL</span></span>
+            <span data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="inline-flex items-center px-3 py-1 rounded-full border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-label text-label-md whitespace-nowrap"><span data-design-text-token="label-md">MongoDB</span></span>
+          </div>
+        </div>
+
+        <div class="py-3.5 flex flex-col gap-2">
+          <h3 class="font-mono text-mono-sm uppercase text-light-on-surface-variant" data-design-text-token="mono-sm">Mobile</h3>
+          <div class="flex flex-wrap gap-2">
+            <span data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="inline-flex items-center px-3 py-1 rounded-full border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-label text-label-md whitespace-nowrap"><span data-design-text-token="label-md">Flutter</span></span>
+            <span data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="inline-flex items-center px-3 py-1 rounded-full border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-label text-label-md whitespace-nowrap"><span data-design-text-token="label-md">Dart</span></span>
+          </div>
+        </div>
+
+        <div class="py-3.5 flex flex-col gap-2">
+          <h3 class="font-mono text-mono-sm uppercase text-light-on-surface-variant" data-design-text-token="mono-sm">DevOps &amp; Tools</h3>
+          <div class="flex flex-wrap gap-2">
+            <span data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="inline-flex items-center px-3 py-1 rounded-full border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-label text-label-md whitespace-nowrap"><span data-design-text-token="label-md">Git</span></span>
+            <span data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="inline-flex items-center px-3 py-1 rounded-full border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-label text-label-md whitespace-nowrap"><span data-design-text-token="label-md">Docker</span></span>
+            <span data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="inline-flex items-center px-3 py-1 rounded-full border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-label text-label-md whitespace-nowrap"><span data-design-text-token="label-md">Linux</span></span>
+            <span data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="inline-flex items-center px-3 py-1 rounded-full border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-label text-label-md whitespace-nowrap"><span data-design-text-token="label-md">Nginx</span></span>
+            <span data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="inline-flex items-center px-3 py-1 rounded-full border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-label text-label-md whitespace-nowrap"><span data-design-text-token="label-md">VPS</span></span>
+            <span data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="inline-flex items-center px-3 py-1 rounded-full border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-label text-label-md whitespace-nowrap"><span data-design-text-token="label-md">Postman</span></span>
+            <span data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="inline-flex items-center px-3 py-1 rounded-full border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-label text-label-md whitespace-nowrap"><span data-design-text-token="label-md">Swagger</span></span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- G. CONTACT SECTION & FOOTER (Warm Charcoal Closing Moment) -->
+  <footer id="contact" class="bg-charcoal-surface text-on-charcoal px-5 py-12">
+    <div class="flex flex-col gap-6 pb-10 border-b border-charcoal-border">
+      <div class="flex flex-col gap-3">
+        <span class="font-mono text-mono-sm uppercase text-charcoal-accent" data-design-text-token="mono-sm">CONTACT</span>
+        <h2 class="font-display text-display-lg-mobile text-on-charcoal text-balance" data-design-text-token="display-lg-mobile">
+          Have something meaningful to <span class="italic text-charcoal-accent">build?</span>
+        </h2>
+        <p class="font-body text-body-md leading-relaxed text-on-charcoal/80 text-pretty" data-design-text-token="body-md">
+          I'm always open to thoughtful projects, technical challenges, and opportunities to build useful software.
+        </p>
+      </div>
+
+      <!-- COMPONENT: button-with-icon -->
+      <a
+        href="mailto:raihanalfaiz80@gmail.com"
+        data-component-id="button-with-icon"
+        data-component-type="button"
+        data-component-variant="with-icon"
+        class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3.5 rounded-full bg-on-charcoal text-charcoal-surface font-label text-label-md whitespace-nowrap transition-colors duration-state-change ease-state-change hover:bg-charcoal-accent"
+      >
+        <span data-design-text-token="label-md">Let's Talk</span>
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+      </a>
+
+      <div class="flex items-center gap-6">
+        <a href="mailto:raihanalfaiz80@gmail.com" class="font-label text-label-md text-on-charcoal/80 hover:text-on-charcoal underline underline-offset-4 decoration-charcoal-border" data-design-text-token="label-md">Email</a>
+        <a href="https://github.com/RaihanAlfaiz" target="_blank" rel="noopener noreferrer" class="font-label text-label-md text-on-charcoal/80 hover:text-on-charcoal underline underline-offset-4 decoration-charcoal-border" data-design-text-token="label-md">GitHub</a>
+        <a href="https://www.linkedin.com/in/raihanalfaiz" target="_blank" rel="noopener noreferrer" class="font-label text-label-md text-on-charcoal/80 hover:text-on-charcoal underline underline-offset-4 decoration-charcoal-border" data-design-text-token="label-md">LinkedIn</a>
+      </div>
+    </div>
+
+    <div class="pt-6 flex flex-col gap-1 text-charcoal-muted">
+      <span class="font-body text-body-sm" data-design-text-token="body-sm">Designed &amp; built by Raihan.</span>
+      <span class="font-body text-body-sm tabular-nums" data-design-text-token="body-sm">&copy; 2026 Muhammad Raihan Alfaiz. All rights reserved.</span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var toggle = document.getElementById('menu-toggle');
+      var nav = document.getElementById('mobile-nav');
+      var icon = document.getElementById('menu-icon');
+      if (!toggle || !nav || !icon) return;
+      toggle.addEventListener('click', function () {
+        var isOpen = !nav.classList.contains('hidden');
+        if (isOpen) {
+          nav.classList.add('hidden');
+          nav.classList.remove('flex');
+          toggle.setAttribute('aria-expanded', 'false');
+          icon.textContent = 'menu';
+        } else {
+          nav.classList.remove('hidden');
+          nav.classList.add('flex');
+          toggle.setAttribute('aria-expanded', 'true');
+          icon.textContent = 'close';
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,126 @@
+"use client";
+
+import Image from "next/image";
+import { useEffect, useRef, type CSSProperties } from "react";
+import { createDepthPortrait } from "./depthPortrait";
+import Icon from "./Icon";
+import { logos } from "./logos";
+
+const cubes = [
+  { logo: "laravel", face: "#ff2d20", ink: "#fff", cls: "[--c:50px] left-[11%] top-[27%] md:[--c:clamp(76px,8.5vw,128px)] md:left-[9%] md:top-auto md:bottom-[13%]", z: "110px", rx: -20, ry: 32, lift: "-140px" },
+  { logo: "react", face: "#2e2e2a", ink: "#61dafb", cls: "[--c:58px] right-[9%] top-[9%] md:[--c:clamp(64px,6.6vw,98px)] md:right-[14%] md:top-[13%]", z: "80px", rx: -24, ry: -34, lift: "-70px" },
+  { logo: "vue", face: "#35495e", ink: "#42b883", cls: "hidden md:block md:[--c:clamp(68px,7.4vw,112px)] right-[11%] bottom-[18%]", z: "130px", rx: -18, ry: -28, lift: "-200px" },
+  { logo: "flutter", face: "#02569b", ink: "#fff", cls: "[--c:36px] right-[17%] top-[31%] md:[--c:clamp(42px,4.2vw,62px)] md:right-auto md:left-[29%] md:top-[15%]", z: "40px", rx: -28, ry: 40, lift: "-50px" },
+  { logo: "next", face: "#a6af8c", ink: "#1c1c1a", cls: "hidden lg:block lg:[--c:clamp(42px,4vw,58px)] right-[26%] bottom-[12%]", z: "150px", rx: -22, ry: -42, lift: "-260px" },
+] as const;
+
+// Face rotation and how much light it catches
+const sides = [["0deg", "0deg", 1], ["0deg", "90deg", 0.8], ["0deg", "180deg", 0.7], ["0deg", "-90deg", 0.86], ["90deg", "0deg", 1.12], ["-90deg", "0deg", 0.6]] as const;
+
+export default function Hero() {
+  const section = useRef<HTMLElement>(null);
+  const stage = useRef<HTMLDivElement>(null);
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const photo = useRef<HTMLImageElement>(null);
+
+  useEffect(() => {
+    const root = section.current!;
+    const el = stage.current!;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    let draw: ((x: number, y: number) => void) | null = null;
+    let frame = 0;
+    let disposed = false;
+    // Starts turned, then settles: shows the depth without needing a pointer.
+    let x = -1, y = 0.3, s = 0;
+    let tx = 0, ty = 0;
+
+    const tick = () => {
+      const ts = Math.min(Math.max(scrollY / root.offsetHeight, 0), 1);
+      x += (tx - x) * 0.06;
+      y += (ty - y) * 0.06;
+      s += (ts - s) * 0.14;
+      el.style.setProperty("--x", x.toFixed(4));
+      el.style.setProperty("--y", y.toFixed(4));
+      el.style.setProperty("--s", s.toFixed(4));
+      draw?.(x, y);
+      const settled = Math.abs(tx - x) + Math.abs(ty - y) + Math.abs(ts - s) < 0.002;
+      frame = settled ? 0 : requestAnimationFrame(tick);
+    };
+    const wake = () => { if (!frame) frame = requestAnimationFrame(tick); };
+    const onMove = (e: PointerEvent) => {
+      const r = root.getBoundingClientRect();
+      tx = ((e.clientX - r.left) / r.width) * 2 - 1;
+      ty = ((e.clientY - r.top) / r.height) * 2 - 1;
+      wake();
+    };
+    const onLeave = () => { tx = 0; ty = 0; wake(); };
+    const onScroll = () => { if (scrollY < root.offsetHeight * 1.2) wake(); };
+    // Without WebGL, or after the GPU drops the context, the plain photo stays.
+    const showPhoto = () => { draw = null; canvas.current!.style.opacity = "0"; photo.current!.style.opacity = "1"; };
+
+    root.addEventListener("pointermove", onMove);
+    root.addEventListener("pointerleave", onLeave);
+    addEventListener("scroll", onScroll, { passive: true });
+    addEventListener("resize", wake);
+    canvas.current!.addEventListener("webglcontextlost", showPhoto);
+    wake();
+    createDepthPortrait(canvas.current!)
+      .then((d) => {
+        if (disposed || !d) return;
+        draw = d;
+        d(x, y);
+        canvas.current!.style.opacity = "1";
+        photo.current!.style.opacity = "0";
+        wake();
+      })
+      .catch(() => {});
+
+    const node = canvas.current!;
+    return () => {
+      disposed = true;
+      cancelAnimationFrame(frame);
+      root.removeEventListener("pointermove", onMove);
+      root.removeEventListener("pointerleave", onLeave);
+      removeEventListener("scroll", onScroll);
+      removeEventListener("resize", wake);
+      node.removeEventListener("webglcontextlost", showPhoto);
+    };
+  }, []);
+
+  return (
+    <section ref={section} className="relative h-[600px] overflow-hidden border-b border-line [perspective:1100px] md:h-[calc(100svh-80px)] md:max-h-[900px] md:min-h-[640px]">
+      <div className="absolute inset-x-0 top-0 z-10 mx-auto max-w-[1200px] px-5 pt-8 md:px-12 md:pt-14">
+        <h1 className="eyebrow"><span className="sr-only">Muhammad Raihan Alfaiz, </span>Full Stack Developer</h1>
+        <p className="mt-1 text-[15px] text-muted">Based in Depok, Indonesia</p>
+      </div>
+
+      <div ref={stage} className="stage absolute inset-y-0 left-1/2 w-full max-w-[1440px] -ml-[min(50vw,720px)]">
+        <div aria-hidden="true" className="layer wordmark inset-x-0 top-[45%] md:top-[36%] text-center whitespace-nowrap select-none">
+          {[..."PORTFOLIO"].map((c, i) => <span key={i} style={{ "--i": i } as CSSProperties}>{c}</span>)}
+        </div>
+
+        {/* Runs past the bottom edge so tilting never shows where the photo ends. */}
+        <div className="layer portrait -bottom-10 left-1/2 aspect-[369/492] h-[72%] md:h-[90%]">
+          <Image ref={photo} src="/portrait.webp" alt="Portrait of Muhammad Raihan Alfaiz" fill preload unoptimized className="object-contain" />
+          <canvas ref={canvas} aria-hidden="true" className="absolute inset-0 size-full opacity-0" />
+        </div>
+
+        {cubes.map((c) => (
+          <div key={c.logo} aria-hidden="true" className={`layer cube ${c.cls}`} style={{ "--z": c.z, "--rx": `${c.rx}deg`, "--ry": `${c.ry}deg`, "--lift": c.lift } as CSSProperties}>
+            {sides.map(([x, y, light]) => (
+              <div key={x + y} style={{ background: c.face, color: c.ink, filter: `brightness(${light})`, transform: `rotateX(${x}) rotateY(${y}) translateZ(calc(var(--c) / 2))` }}>
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d={logos[c.logo]} /></svg>
+              </div>
+            ))}
+          </div>
+        ))}
+      </div>
+
+      <a href="#projects" className="absolute right-3 bottom-3 z-10 flex min-h-11 min-w-11 items-center justify-center gap-2 text-[13px] font-medium hover:text-olive md:right-[max(3rem,calc(50%-552px))] md:bottom-6">
+        <span className="sr-only md:not-sr-only">Scroll down</span>
+        <Icon name="down" />
+      </a>
+    </section>
+  );
+}
