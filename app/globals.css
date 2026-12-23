@@ -23,6 +23,7 @@
 
 html { scroll-behavior: smooth; }
 section[id], footer[id] { scroll-margin-top: 72px; }
+article[id] { scroll-margin-top: 104px; }
 :focus-visible { outline: 2px solid var(--color-olive); outline-offset: 3px; }
 
 .eyebrow {
@@ -185,7 +186,39 @@ section[id], footer[id] { scroll-margin-top: 72px; }
 }
 @keyframes flow { from { transform: scaleY(0); } }
 
+/* At the top of a detail page nothing scrolls in, so the picture rests in its final pose */
+.project-still :is(.thumb-rig, .device-rig, .lid, .phone) { animation: none; }
+
+/* Page change: the project picture travels, the rest fades */
+::view-transition { pointer-events: none; }
+::view-transition-group(site-header) { z-index: 10; }
+::view-transition-group(.morph) { z-index: 5; animation-duration: 550ms; animation-timing-function: cubic-bezier(0.3, 0, 0, 1); }
+::view-transition-old(.morph), ::view-transition-new(.morph) { height: 100%; object-fit: cover; }
+::view-transition-old(.page) { animation: 180ms ease-in both fade-out; }
+::view-transition-new(.page) { animation: 380ms ease-out 140ms both fade-in; }
+@keyframes fade-out { to { opacity: 0; } }
+@keyframes fade-in { from { opacity: 0; } }
+
+/* Earlier roles unfold; browsers that cannot animate to auto height still get the staggered items */
+@media (prefers-reduced-motion: no-preference) {
+  .more { interpolate-size: allow-keywords; }
+  .more::details-content {
+    height: 0;
+    overflow-y: clip;
+    opacity: 0;
+    transition: height 650ms cubic-bezier(0.3, 0, 0, 1), opacity 400ms ease, content-visibility 650ms allow-discrete;
+  }
+  .more[open]::details-content { height: auto; opacity: 1; }
+  .more[open] li { animation: role-in 600ms cubic-bezier(0.2, 0, 0, 1) backwards; }
+  .more[open] li:nth-child(2) { animation-delay: 80ms; }
+  .more[open] li:nth-child(3) { animation-delay: 160ms; }
+  .more[open] li:nth-child(4) { animation-delay: 240ms; }
+  .more[open] li:nth-child(5) { animation-delay: 320ms; }
+}
+@keyframes role-in { from { opacity: 0; transform: translateY(28px); } }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .wordmark span { animation: none; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }

@@ -1,12 +1,13 @@
+import { ViewTransition } from "react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import Device from "../../../components/Device";
 import Footer from "../../../components/Footer";
 import Header from "../../../components/Header";
 import Icon from "../../../components/Icon";
 import Tags from "../../../components/Tags";
+import Visual from "../../../components/Visual";
 import { h2small, wrap } from "../../../components/ui";
 import { projects } from "../../../lib/projects";
 
@@ -32,15 +33,21 @@ export default async function ProjectPage({ params }: Props) {
   return (
     <>
       <Header />
+      <ViewTransition enter="page" exit="page" default="none">
       <main id="top">
         <div className="bg-ink text-canvas">
           <div className={`${wrap} pt-8 pb-12 md:pt-12 md:pb-20`}>
-            <Link href="/#projects" className="inline-flex min-h-11 items-center gap-2 text-[13px] font-medium text-char-muted hover:text-canvas">
+            <Link href={`/#${p.slug}`} className="inline-flex min-h-11 items-center gap-2 text-[13px] font-medium text-char-muted hover:text-canvas">
               <Icon name="right" className="rotate-180" />
               All projects
             </Link>
-            <h1 className="mt-6 max-w-4xl font-display font-bold text-[38px] leading-[42px] tracking-[-0.03em] text-balance md:text-[72px] md:leading-[76px]">{p.title}</h1>
+            <div className="mt-6 grid items-center gap-8 lg:grid-cols-2 lg:gap-14">
+              <Visual project={p} className="project-still lg:order-last" />
+              <div>
+            <h1 className="font-display font-bold text-[38px] leading-[42px] tracking-[-0.03em] text-balance md:text-[60px] md:leading-[64px]">{p.title}</h1>
             <p className="mt-6 max-w-2xl text-[17px] leading-7 text-char-muted">{p.summary}</p>
+              </div>
+            </div>
             <dl className="mt-10 flex flex-wrap gap-x-14 gap-y-6 border-t border-char-line pt-6">
               {facts.map(([k, v]) => (
                 <div key={k}>
@@ -90,7 +97,6 @@ export default async function ProjectPage({ params }: Props) {
 
         <section aria-label="Screens" className="border-t border-line bg-low">
           <div className={`${wrap} grid items-start gap-8 py-16 md:grid-cols-2 md:py-24`}>
-            {p.slug === "smart-village" && <div className="md:col-span-2 md:mx-auto md:w-full md:max-w-3xl"><Device /></div>}
             {p.shots.map((s) => (
               <figure key={s.src}>
                 <Image src={s.src} alt={s.caption} width={s.w} height={s.h} className={`h-auto w-full rounded-lg border border-line bg-white ${s.h > s.w ? "max-w-[320px]" : ""}`} />
@@ -110,6 +116,7 @@ export default async function ProjectPage({ params }: Props) {
           </span>
         </Link>
       </main>
+      </ViewTransition>
       <Footer />
     </>
   );

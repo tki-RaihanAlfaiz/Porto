@@ -1,13 +1,13 @@
+import { ViewTransition } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import Device from "../components/Device";
 import Footer from "../components/Footer";
 import Header from "../components/Header";
 import Hero from "../components/Hero";
 import Icon from "../components/Icon";
 import Tags from "../components/Tags";
 import Testimonials from "../components/Testimonials";
-import Thumb from "../components/Thumb";
+import Visual from "../components/Visual";
 import { h2, h2small, wrap } from "../components/ui";
 import { projects } from "../lib/projects";
 import { testimonials } from "../lib/testimonials";
@@ -139,6 +139,7 @@ export default function Page() {
   return (
     <>
       <Header />
+      <ViewTransition enter="page" exit="page" default="none">
       <main id="top">
         <Hero />
 
@@ -150,8 +151,8 @@ export default function Page() {
           </div>
 
           <div className="grid gap-6 lg:grid-cols-12 lg:gap-8">
-            <article className={`${card} grid items-center gap-6 lg:col-span-12 lg:grid-cols-12 lg:gap-8`}>
-              <div className="overflow-clip rounded-lg border border-line bg-low lg:col-span-7"><Device /></div>
+            <article id={village.slug} className={`${card} grid items-center gap-6 lg:col-span-12 lg:grid-cols-12 lg:gap-8`}>
+              <Visual project={village} className="lg:col-span-7" />
               <div className="flex flex-col gap-4 lg:col-span-5">
                 <p className="eyebrow text-olive">PT Citiasia International</p>
                 <h3 className={h2small}>Smart Village Ecosystem</h3>
@@ -176,8 +177,8 @@ export default function Page() {
             </article>
 
             {featured.map((p, i) => (
-              <article key={p.slug} className={`${card} flex flex-col gap-4 ${i % 4 === 0 || i % 4 === 3 ? "lg:col-span-7" : "lg:col-span-5"}`}>
-                <Thumb project={p} />
+              <article key={p.slug} id={p.slug} className={`${card} flex flex-col gap-4 ${i % 4 === 0 || i % 4 === 3 ? "lg:col-span-7" : "lg:col-span-5"}`}>
+                <Visual project={p} />
                 <div>
                   <p className="eyebrow text-olive">{p.client}</p>
                   <h3 className="mt-1 font-display font-bold text-[22px] leading-7 tracking-[-0.02em] md:text-[26px] md:leading-8">{p.title}</h3>
@@ -194,8 +195,8 @@ export default function Page() {
           <h3 className={`${h2small} mt-16 mb-8 md:mt-24`}>More projects</h3>
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-8">
             {more.map((p) => (
-              <article key={p.slug} className={`${card} flex flex-col gap-4`}>
-                <Thumb project={p} />
+              <article key={p.slug} id={p.slug} className={`${card} flex flex-col gap-4`}>
+                <Visual project={p} />
                 <div>
                   <p className="eyebrow text-olive">{p.client}</p>
                   <h4 className="mt-1 font-display font-bold text-[22px] leading-7 tracking-[-0.02em]">{p.title}</h4>
@@ -244,11 +245,11 @@ export default function Page() {
           </div>
           <div className="lg:col-span-8">
             <Timeline items={recent} />
-            <details className="group mt-9">
+            <details className="more group mt-9">
               <summary className="inline-flex min-h-11 cursor-pointer list-none items-center gap-2 rounded-full border border-line bg-white px-5 text-[13px] font-medium hover:border-ink [&::-webkit-details-marker]:hidden">
                 <span className="group-open:hidden">Show {earlier.length} earlier roles and schools</span>
                 <span className="hidden group-open:inline">Show less</span>
-                <Icon name="down" className="transition-transform group-open:rotate-180" />
+                <Icon name="down" className="transition-transform duration-500 group-open:rotate-180" />
               </summary>
               <div className="mt-9"><Timeline items={earlier} /></div>
             </details>
@@ -287,6 +288,7 @@ export default function Page() {
           </div>
         </section>
       </main>
+      </ViewTransition>
 
       <Footer />
     </>
