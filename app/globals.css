@@ -24,6 +24,7 @@
 html { scroll-behavior: smooth; }
 section[id], footer[id] { scroll-margin-top: 72px; }
 article[id] { scroll-margin-top: 104px; }
+[tabindex="-1"]:focus { outline: none; }
 :focus-visible { outline: 2px solid var(--color-olive); outline-offset: 3px; }
 
 .eyebrow {
@@ -185,6 +186,40 @@ article[id] { scroll-margin-top: 104px; }
   }
 }
 @keyframes flow { from { transform: scaleY(0); } }
+
+/* Text and lists arrive with the scroll. Everything is plainly visible where scroll timelines are missing. */
+.word-rise { display: inline-block; }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .words { view-timeline: --words block; }
+    .word-rise, .word-light { animation: word-rise linear both; animation-timeline: --words; }
+    .word-rise { animation-range: cover calc(4% + var(--i) * 10%) cover calc(18% + var(--i) * 10%); }
+    .word-light { animation-name: word-light; animation-range: cover calc(12% + var(--i) * 30%) cover calc(19% + var(--i) * 30%); }
+    .lift { animation: lift linear both; animation-timeline: view(); animation-range: cover calc(2% + var(--i, 0) * 5%) cover calc(20% + var(--i, 0) * 5%); }
+
+    /* The insets shrink the viewport to a line at 60% of its height: the drawn line always ends there */
+    .timeline, .timeline > li { view-timeline: --timeline block; view-timeline-inset: 60% 40%; }
+    .timeline::before {
+      content: "";
+      position: absolute;
+      inset: 0 auto 0 -1.5px;
+      width: 2px;
+      background: var(--color-olive-dot);
+      transform-origin: top;
+      animation: flow linear both;
+      animation-timeline: --timeline;
+    }
+    .dot { animation: dot linear both; animation-timeline: --timeline; animation-range: cover 0px cover 24px; }
+  }
+}
+/* The clip moves against the word, so it rises from behind its own baseline */
+@keyframes word-rise {
+  from { transform: translateY(105%); clip-path: inset(-20% -20% 105% -20%); }
+  to { transform: none; clip-path: inset(-20%); }
+}
+@keyframes word-light { from { opacity: 0.18; } }
+@keyframes lift { from { opacity: 0; transform: translateY(48px); } }
+@keyframes dot { from { transform: scale(0.6); background-color: var(--color-line); border-color: var(--color-line); } }
 
 /* At the top of a detail page nothing scrolls in, so the picture rests in its final pose */
 .project-still :is(.thumb-rig, .device-rig, .lid, .phone) { animation: none; }

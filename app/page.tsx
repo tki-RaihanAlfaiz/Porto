@@ -1,6 +1,7 @@
-import { ViewTransition } from "react";
+import { ViewTransition, type CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import CountUp from "../components/CountUp";
 import Footer from "../components/Footer";
 import Header from "../components/Header";
 import Hero from "../components/Hero";
@@ -9,6 +10,7 @@ import Tags from "../components/Tags";
 import Testimonials from "../components/Testimonials";
 import Visual from "../components/Visual";
 import { h2, h2small, wrap } from "../components/ui";
+import Words from "../components/Words";
 import { projects } from "../lib/projects";
 import { testimonials } from "../lib/testimonials";
 
@@ -75,10 +77,10 @@ function ProjectLink({ slug, title }: { slug: string; title: string }) {
 
 function Timeline({ items }: { items: typeof timeline }) {
   return (
-    <ol className="flex flex-col gap-9 border-l border-line pl-7">
+    <ol className="timeline relative flex flex-col gap-9 border-l border-line pl-7">
       {items.map((t) => (
         <li key={t.role + t.org} className="relative grid gap-2 sm:grid-cols-8 sm:gap-6">
-          <span aria-hidden="true" className={`absolute top-1 -left-[33px] size-2.5 rounded-full ring-4 ring-canvas ${t.edu ? "border-2 border-olive-dot bg-white" : "bg-olive-dot"}`} />
+          <span aria-hidden="true" className={`dot absolute top-1 -left-[33px] size-2.5 rounded-full ring-4 ring-canvas ${t.edu ? "border-2 border-olive-dot bg-white" : "bg-olive-dot"}`} />
           <div className="sm:col-span-3">
             <p className="eyebrow text-olive">{t.when}</p>
             {t.type && <p className="mt-1 text-sm text-muted">{t.type}</p>}
@@ -146,7 +148,7 @@ export default function Page() {
         <section id="projects" className="bg-ink text-canvas">
         <div className={`${wrap} py-16 md:py-24`}>
           <div className="mb-10 flex flex-col justify-between gap-4 md:flex-row md:items-end">
-            <h2 className={h2}>Selected Work</h2>
+            <h2 className={`${h2} words`}><Words>Selected Work</Words></h2>
             <p className="max-w-sm text-[15px] leading-6 text-char-muted">Systems for villages, campuses, laboratories, government, and business.</p>
           </div>
 
@@ -192,7 +194,7 @@ export default function Page() {
             ))}
           </div>
 
-          <h3 className={`${h2small} mt-16 mb-8 md:mt-24`}>More projects</h3>
+          <h3 className={`${h2small} mt-16 mb-8 md:mt-24 words`}><Words>More projects</Words></h3>
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-8">
             {more.map((p) => (
               <article key={p.slug} id={p.slug} className={`${card} flex flex-col gap-4`}>
@@ -212,7 +214,7 @@ export default function Page() {
         <section id="about" className="border-y border-line bg-low">
           <div className={`${wrap} grid gap-8 py-16 md:py-24 lg:grid-cols-12 lg:gap-12`}>
             <div className="lg:col-span-5">
-              <h2 className={`${h2} text-balance`}>Curiosity drives the code. Purpose drives the product.</h2>
+              <h2 className={`${h2} words text-balance`}><Words>Curiosity drives the code. Purpose drives the product.</Words></h2>
               <ul className="mt-5 flex flex-col gap-3 border-t border-line pt-5 text-[15px] text-muted">
                 <li className="flex items-center gap-2"><Icon name="pin" className="text-olive" />Based in Depok, Indonesia</li>
                 <li className="flex items-center gap-2"><Icon name="school" className="text-olive" />Informatics Engineering</li>
@@ -220,8 +222,8 @@ export default function Page() {
               </ul>
             </div>
             <div className="flex flex-col gap-5 text-[17px] leading-7 lg:col-span-7 lg:pl-6">
-              <p className="max-w-prose">I am an Informatics Engineering graduate from Jakarta Global University with a 3.91/4.00 GPA, specializing in full-stack web and mobile development. I work with Laravel, NestJS, React, Next.js, Vue.js, and Flutter.</p>
-              <p className="max-w-prose text-muted">I have hands-on experience designing scalable RESTful APIs, integrating complex frontend-backend systems, and developing enterprise-level projects. I currently work as a Software Engineer at BRT.</p>
+              <p className="words max-w-prose"><Words effect="light">I am an Informatics Engineering graduate from Jakarta Global University with a 3.91/4.00 GPA, specializing in full-stack web and mobile development. I work with Laravel, NestJS, React, Next.js, Vue.js, and Flutter.</Words></p>
+              <p className="words max-w-prose text-muted"><Words effect="light">I have hands-on experience designing scalable RESTful APIs, integrating complex frontend-backend systems, and developing enterprise-level projects. I currently work as a Software Engineer at BRT.</Words></p>
               <div className="mt-2 flex flex-col justify-between gap-4 rounded-xl border border-line bg-white px-6 py-5 sm:flex-row sm:items-center">
                 <p className="text-[15px]">My coding style reflects my personality.</p>
                 <p className="shrink-0 font-display font-bold text-[24px] leading-8 tracking-[-0.02em]">M. Raihan A.</p>
@@ -231,7 +233,7 @@ export default function Page() {
               {stats.map((s) => (
                 <div key={s.value} className="flex flex-col-reverse justify-end gap-2">
                   <dt className="max-w-[26ch] text-[15px] leading-6 text-muted">{s.label}</dt>
-                  <dd className="font-display font-bold text-[64px] leading-none tracking-[-0.04em] tabular-nums md:text-[88px]">{s.value}</dd>
+                  <dd className="font-display font-bold text-[64px] leading-none tracking-[-0.04em] tabular-nums md:text-[88px]"><CountUp value={s.value} /></dd>
                 </div>
               ))}
             </dl>
@@ -240,7 +242,7 @@ export default function Page() {
 
         <section id="experience" className={`${wrap} grid gap-8 py-16 md:py-24 lg:grid-cols-12 lg:gap-12`}>
           <div className="flex flex-col gap-6 self-start lg:sticky lg:top-28 lg:col-span-4">
-            <h2 className={h2small}>Experience &amp; Education</h2>
+            <h2 className={`${h2small} words`}><Words>{"Experience & Education"}</Words></h2>
             <Image src="/magang-merdeka.webp" alt="Raihan at the closing event of Magang Merdeka Batch 7, Ditjen Diktisaintek" width={650} height={864} className="h-auto w-full max-w-[320px] rounded-xl" />
           </div>
           <div className="lg:col-span-8">
@@ -258,11 +260,11 @@ export default function Page() {
 
         <section id="leadership" className="border-t border-line">
           <div className={`${wrap} py-16 md:py-24`}>
-            <h2 className={h2small}>Leadership</h2>
+            <h2 className={`${h2small} words`}><Words>Leadership</Words></h2>
             <p className="mt-3 max-w-prose text-[15px] leading-6 text-muted">Himpunan Mahasiswa Teknik Informatika (HIMATIF), the Informatics Engineering student association at Jakarta Global University.</p>
             <ul className="mt-10 grid gap-8 md:grid-cols-3">
-              {leadership.map((l) => (
-                <li key={l.role} className="border-t border-olive-dot pt-5">
+              {leadership.map((l, i) => (
+                <li key={l.role} style={{ "--i": i } as CSSProperties} className="lift border-t border-olive-dot pt-5">
                   <h3 className="text-xl leading-7 font-semibold tracking-tight">{l.role}</h3>
                   <p className="mt-1 text-[13px] font-medium text-olive">{l.org}</p>
                   <p className="mt-3 text-[15px] leading-6 text-muted">{l.text}</p>
@@ -276,10 +278,10 @@ export default function Page() {
 
         <section id="skills" className="border-t border-line">
           <div className={`${wrap} grid gap-8 py-16 md:py-24 lg:grid-cols-12 lg:gap-12`}>
-            <h2 className={`${h2small} lg:col-span-4`}>Tools I work with</h2>
+            <h2 className={`${h2small} words lg:col-span-4`}><Words>Tools I work with</Words></h2>
             <div className="divide-y divide-line border-y border-line lg:col-span-8">
               {Object.entries(skills).map(([name, items]) => (
-                <div key={name} className="grid gap-3 py-4 sm:grid-cols-12 sm:items-center">
+                <div key={name} className="lift grid gap-3 py-4 sm:grid-cols-12 sm:items-center">
                   <h3 className="eyebrow text-muted sm:col-span-3">{name}</h3>
                   <div className="sm:col-span-9"><Tags items={items} /></div>
                 </div>

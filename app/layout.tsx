@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Barlow_Condensed, Bricolage_Grotesque, Instrument_Sans, Spline_Sans_Mono } from "next/font/google";
+import SmoothScroll from "../components/SmoothScroll";
 import "./globals.css";
 
 const display = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-bricolage" });
@@ -15,7 +16,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" data-scroll-behavior="smooth" className={`${display.variable} ${sans.variable} ${mono.variable} ${barlow.variable}`}>
-      <body className="bg-canvas font-sans text-ink antialiased selection:bg-olive-soft">{children}</body>
+      <body className="bg-canvas font-sans text-ink antialiased selection:bg-olive-soft"><SmoothScroll />{children}</body>
     </html>
   );
 }
